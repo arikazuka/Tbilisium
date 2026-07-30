@@ -1,0 +1,219 @@
+:root {
+    --saperavi: #3b0a12;
+    --saperavi-hover: #52121d;
+    --gold: #c5a059;
+    --gold-hover: #dfb86e;
+    --cream: #f9f7f2;
+    --text-dark: #141113;
+    --text-muted: #756e68;
+    --gold-border: rgba(197, 160, 89, 0.35);
+}
+
+/* Darkened Glass Overlay */
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(20, 17, 19, 0.75);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+/* Floating Modal Box */
+.auth-card {
+    background-color: var(--cream);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 32px 32px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Close Icon */
+.auth-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--saperavi);
+    cursor: pointer;
+    line-height: 1;
+    transition: opacity 0.2s ease;
+}
+
+.auth-close:hover {
+    opacity: 0.6;
+}
+
+/* Header & Titles */
+.auth-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.auth-badge {
+    display: block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.auth-title {
+    font-family: 'Georgia', serif;
+    font-size: 1.75rem;
+    color: var(--saperavi);
+    margin: 0;
+    font-weight: 700;
+}
+
+/* Tabs */
+.auth-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--gold-border);
+    margin-bottom: 28px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px 0;
+    background: none;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+    color: var(--saperavi);
+    border-bottom-color: var(--gold);
+}
+
+/* Form & Input Fields */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--saperavi);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.input-group input {
+    padding: 12px 14px;
+    border: 1px solid var(--gold-border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.18);
+}
+
+/* Main CTA Button */
+.submit-btn {
+    margin-top: 8px;
+    background-color: var(--saperavi);
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: var(--saperavi-hover);
+    border-color: var(--gold-hover);
+    color: var(--gold-hover);
+    box-shadow: 0 4px 16px rgba(59, 10, 18, 0.25);
+}
+
+.backendMessage {
+    color: #8b1e2a;
+    /* Deep Velvet Red */
+    border: 1px solid rgba(139, 30, 42, 0.25);
+    border-left: 4px solid #8b1e2a;
+    /* High-visibility left accent bar */
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: shake 0.3s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Subtle attention-grabbing entrance animation */
+@keyframes shake {
+
+    10%,
+    90% {
+        transform: translate3d(-1px, 0, 0);
+    }
+
+    20%,
+    80% {
+        transform: translate3d(2px, 0, 0);
+    }
+
+    30%,
+    50%,
+    70% {
+        transform: translate3d(-3px, 0, 0);
+    }
+
+    40%,
+    60% {
+        transform: translate3d(3px, 0, 0);
+    }
+}

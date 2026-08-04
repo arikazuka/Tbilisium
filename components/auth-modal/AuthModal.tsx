@@ -8,6 +8,8 @@ type AuthModalProps = {
     setActiveTab: (value: "login" | "register") => void
     activeTab: "login" | "register"
     setSignedIn: (value: boolean) => void
+    username: string
+    setUsername: (value: string) => void
 }
 
 type ResponseError = {
@@ -16,9 +18,9 @@ type ResponseError = {
     statusCode: number
 }
 
-const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn }: AuthModalProps) => {
+const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, username, setUsername }: AuthModalProps) => {
 
-    const [username, setUsername] = useState("");
+
     const [password, setPassword] = useState("");
 
 
@@ -51,6 +53,8 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn }: Aut
         }).catch(error => {
             setErrorMessage(error.response.data.message)
         });
+
+
 
     }
 

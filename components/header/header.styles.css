@@ -8,6 +8,8 @@
     --text-light: #f9f7f2;
     /* Warm Off-White */
     --border-gold: rgba(197, 160, 89, 0.25);
+    --gold-border-strong: rgba(197, 160, 89, 0.4);
+    --text-muted: #756e68;
 }
 
 .header {
@@ -111,22 +113,39 @@
 .user-nav {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
+}
+
+/* Premium Wishlist Button */
+.wishlist-btn {
+    position: relative;
+    background-color: var(--text-light);
+    border: 1px solid var(--gold-border-strong);
+    border-radius: 8px;
+    width: 42px;
+    height: 42px;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wishlist-btn:hover {
+    border-color: var(--accent-gold);
+    background-color: rgba(197, 160, 89, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(197, 160, 89, 0.2);
 }
 
 /* Premium Cart Button */
 .cart-btn {
     position: relative;
-    background-color: var(--cream, #f9f7f2);
-    border: 1px solid var(--gold-border, rgba(197, 160, 89, 0.4));
+    background-color: var(--text-light);
+    border: 1px solid var(--gold-border-strong);
     border-radius: 8px;
     width: 42px;
     height: 42px;
     font-size: 1.1rem;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -138,16 +157,16 @@
     right: 7px;
     width: 6px;
     height: 6px;
-    background-color: var(--gold, #c5a059);
+    background-color: var(--accent-gold);
     border-radius: 50%;
-    box-shadow: 0 0 6px var(--gold, #c5a059);
+    box-shadow: 0 0 6px var(--accent-gold);
 }
 
 .cart-btn:hover {
-    border-color: var(--gold, #c5a059);
-    background-color: rgba(197, 160, 89, 0.12);
+    border-color: var(--accent-gold);
+    background-color: rgba(197, 160, 89, 0.15);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(197, 160, 89, 0.15);
+    box-shadow: 0 4px 12px rgba(197, 160, 89, 0.2);
 }
 
 /* Luxury User Profile Button */
@@ -156,8 +175,8 @@
     align-items: center;
     gap: 10px;
     background: linear-gradient(135deg, #3b0a12 0%, #28060c 100%);
-    color: var(--gold, #c5a059);
-    border: 1px solid var(--gold, #c5a059);
+    color: var(--accent-gold);
+    border: 1px solid var(--accent-gold);
     padding: 9px 18px;
     border-radius: 8px;
     cursor: pointer;
@@ -167,8 +186,8 @@
 
 .user-profile-btn:hover {
     background: linear-gradient(135deg, #52121d 0%, #3b0a12 100%);
-    border-color: #dfb86e;
-    color: #dfb86e;
+    border-color: var(--accent-gold-hover);
+    color: var(--accent-gold-hover);
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(59, 10, 18, 0.35), 0 0 8px rgba(197, 160, 89, 0.25);
 }
@@ -182,10 +201,11 @@
     text-transform: uppercase;
 }
 
+/* Logout Button */
 .logout-btn {
     background: transparent;
-    color: var(--text-muted, #756e68);
-    border: 1px solid var(--gold-border, rgba(197, 160, 89, 0.4));
+    color: var(--text-muted);
+    border: 1px solid var(--gold-border-strong);
     padding: 9px 16px;
     border-radius: 8px;
     font-size: 0.75rem;
@@ -197,9 +217,9 @@
 }
 
 .logout-btn:hover {
-    background-color: var(--saperavi, #3b0a12);
-    color: var(--gold, #c5a059);
-    border-color: var(--gold, #c5a059);
+    background-color: var(--bg-saperavi);
+    color: var(--accent-gold);
+    border-color: var(--accent-gold);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(59, 10, 18, 0.2);
 }

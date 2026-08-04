@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import Header from "../components/header/Header";
 import "./style.css";
 import { useEffect, useState } from "react";
@@ -18,14 +19,16 @@ export default function Home() {
     message.error('Error adding to cart!');
   };
 
+  const [selectedProductId, setSelectedProductId] = useState("");
 
-
-
+  const [username, setUsername] = useState("");
 
   const [signedIn, setSignedIn] = useState(false);
   const [productsList, setProductsList] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("login");
+
+
 
   const addToCart = (productId: number, quantity: number = 1) => {
     apiClient.post(apiEndpoints.addToCart, { productId: productId, quantity: quantity }).then(() => {
@@ -35,6 +38,16 @@ export default function Home() {
     })
 
   }
+
+  const addToWishList = (id: number) => {
+    apiClient.post(apiEndpoints.addToWishlist(id)).then(() => {
+      success();
+      console.log("added to wishlist")
+    }).catch(() => {
+      error();
+    })
+  }
+
 
 
   useEffect(() => {
@@ -58,7 +71,9 @@ export default function Home() {
         setIsModalOpen={setIsModalOpen}
         setActiveTab={setActiveTab}
         signedIn={signedIn}
-        setSignedIn={setSignedIn} />
+        setSignedIn={setSignedIn}
+        username={username}
+      />
 
 
       {isModalOpen && <AuthModal
@@ -66,29 +81,38 @@ export default function Home() {
         setActiveTab={setActiveTab}
         activeTab={activeTab}
         setSignedIn={setSignedIn}
-
+        username={username}
+        setUsername={setUsername}
       />}
 
       {/* Product List Grid */}
       <div className="productsGrid">
         {(productsList.items || productsList)?.map((product) => (
           <div key={product.id} className="productCard">
-            <img src={product.thumbnail} alt={product.title} />
-            <h3>{product.title}</h3>
+            <Link href={`/item-page/${product.id}`} style={{ textDecoration: 'none', color: 'inherit' }} onClick={() => setSelectedProductId(product.id)}>
+              {/* <Link href={`/item-page/${product.id}`} style={{ textDecoration: 'none', color: 'inherit' }} > */}
+
+              <img src={product.thumbnail} alt={product.title} />
+              <h3>{product.title}</h3>
+            </Link>
             <p className="price">${product.price}</p>
 
             {/* Buttons Group */}
-            <div className="buttonGroup">
-              <button type="button" className="addToCartBtn" onClick={() => addToCart(product.id)} >
+            < div className="buttonGroup" >
+              <button type="button" className="addToCartBtn" onClick={() => addToCart(product.id)}>
                 Add to Cart
               </button>
-              <button type="button" className="buyNowBtn">
-                Buy Now
+              <button type="button" className="wishlistBtn" onClick={() => addToWishList(product.id)}>
+                Add to wishlist
               </button>
+              <Link href={`/item-page/${product.id}`} className="watchItemBtn" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }} onClick={() => setSelectedProductId(product.id)}>
+                Watch Item
+              </Link>
             </div>
           </div>
-        ))}
-      </div>
-    </div>
+        ))
+        }
+      </div >
+    </div >
   );
 }

@@ -1,15 +1,153 @@
-import Link from "next/link";
+'use client';
+
 import "./wishListStyle.css";
+import { useEffect, useState } from "react";
+import { apiClient } from "@/apiClient/apilClient";
+import { apiEndpoints } from "@/utils/constants";
+import Header from "@/components/header/Header";
+import AuthModal from "@/components/auth-modal/AuthModal";
+import { message } from 'antd';
+
 
 const WishlistPage = () => {
+    const [signedIn, setSignedIn] = useState(false);
+    const [username, setUsername] = useState("");
+
+    const [wishlistData, setWishlistData] = useState<any[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [activeTab, setActiveTab] = useState("login");
+
+
+    const success = () => {
+        message.success('Added to cart!');
+    };
+
+    const error = () => {
+        message.error('Error adding to cart!');
+    };
+
+    // Fetch Wishlist Data directly
+    useEffect(() => {
+        apiClient.get(apiEndpoints.getWishlist)
+            .then(data => {
+                const items = data.data?.items || data.data || [];
+                setWishlistData(Array.isArray(items) ? items : []);
+                setLoading(false);
+            })
+            .catch(err => {
+                console.log("Error loading wishlist:", err);
+                setLoading(false);
+            });
+    }, []);
+
+    const DeleteItems = (id: any) => {
+        apiClient.delete(apiEndpoints.removeWishlist(id))
+            .then(data => {
+                const items = data.data?.items || data.data || [];
+                setWishlistData(Array.isArray(items) ? items : []);
+                setLoading(false);
+            })
+
+    }
+
+    const addToCart = (productId: number, quantity: number = 1) => {
+        apiClient.post(apiEndpoints.addToCart, { productId: productId, quantity: quantity }).then(() => {
+            success();
+        }).catch(() => {
+            error();
+        })
+
+    }
+
+
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        if (token) {
+            setSignedIn(true);
+        }
+    }, []);
+
     return (
-        <div style={{ padding: "40px", textAlign: "center", fontFamily: "Georgia, serif" }}>
-            <h1>My Wishlist</h1>
-            <p style={{ marginTop: "16px", color: "#666" }}>Your wishlist is currently empty.</p>
-            <div style={{ marginTop: "24px" }}>
-                <Link href="/" style={{ padding: "10px 20px", backgroundColor: "#3b0a12", color: "#c5a059", textDecoration: "none", borderRadius: "6px", fontWeight: "bold" }}>
-                    Back to Shop
-                </Link>
+        <div>
+            {/* Simple Header render without passing 5 auth state setters */}
+            <Header
+                setIsModalOpen={setIsModalOpen}
+                setActiveTab={setActiveTab}
+                signedIn={signedIn}
+                setSignedIn={setSignedIn}
+                username={username}
+            />
+            {isModalOpen && (
+                <AuthModal
+                    setIsModalOpen={setIsModalOpen}
+                    setActiveTab={setActiveTab}
+                    activeTab={activeTab}
+                    setSignedIn={setSignedIn}
+                    username={username}
+                    setUsername={setUsername}
+                />
+            )}
+
+
+            {/* Main Wishlist Container */}
+            <div className="wishlist-container">
+
+                <div className="wishlist-header">
+                    <h1>My Wishlist</h1>
+                    <span className="item-count">{wishlistData.length} Saved Items</span>
+                </div>
+
+                {loading ? (
+                    <div style={{ textAlign: 'center', color: '#c5a059', padding: '40px 0' }}>
+                        Loading your wishlist...
+                    </div>
+                ) : wishlistData.length === 0 ? (
+                    <div style={{ textAlign: 'center', color: '#a38c7e', padding: '40px 0' }}>
+                        Your wishlist is currently empty.
+                    </div>
+                ) : (
+                    <div className="wishlist-grid">
+                        {wishlistData.map((item, index) => {
+                            const product = item.product || item;
+
+                            const categoryText = typeof product.category === 'string'
+                                ? product.category
+                                : product.category?.name || 'Category';
+
+                            return (
+                                <div key={item.id || product.id || index} className="wishlist-card">
+
+                                    {/* Static Delete Button */}
+                                    <button type="button" className="remove-btn" title="Remove from wishlist" onClick={() => { DeleteItems(product.id), console.log("product", product.id, "item", item.id) }}>
+                                        ✕
+                                    </button>
+
+                                    <div className="wishlist-image-box">
+                                        <img
+                                            src={product.thumbnail || product.images?.[0] || product.image || "https://placehold.co/400x400/211216/c5a059?text=Product"}
+                                            alt={product.title || "Product"}
+                                        />
+                                    </div>
+
+                                    <div className="wishlist-info">
+                                        <span className="wishlist-category">{categoryText}</span>
+                                        <h3 className="wishlist-title">{product.title || "Untitled Product"}</h3>
+                                        <span className="wishlist-price">
+                                            ${product.discountedPrice || product.price || "0.00"}
+                                        </span>
+                                    </div>
+
+                                    <button type="button" className="move-to-cart-btn" onClick={() => { addToCart(product.id), console.log("product", product.id, "item", item.id) }}>
+                                        Add to Cart
+                                    </button>
+
+                                </div>
+                            );
+                        })}
+                    </div>
+                )}
+
             </div>
         </div>
     );

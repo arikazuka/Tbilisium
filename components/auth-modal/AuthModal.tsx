@@ -2,11 +2,12 @@ import { apiEndpoints, BASE_URL, statusCodeRegex } from "@/utils/constants";
 import "./authmodal.css";
 import { useState } from "react";
 import { apiClient } from "@/apiClient/apilClient";
+import { message } from 'antd';
 
 type AuthModalProps = {
     setIsModalOpen: (value: boolean) => void
-    setActiveTab: (value: "login" | "register") => void
-    activeTab: "login" | "register"
+    setActiveTab: (value: any) => void
+    activeTab: string
     setSignedIn: (value: boolean) => void
     username: string
     setUsername: (value: string) => void
@@ -31,7 +32,18 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
 
     const [errorMessage, setErrorMessage] = useState('');
 
+    const handleLoginSuccess = (user: string) => {
+        setSignedIn(true);
+        setUsername(user);
+        setIsModalOpen(false);
 
+        // Modern Pop-Up Notification
+        message.success({
+            content: `Welcome back, ${user}!`,
+            duration: 3,
+            style: { marginTop: '10vh' },
+        });
+    };
 
 
     const closemodal = () => {
@@ -49,6 +61,16 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
             localStorage.setItem("token", data.data.accessToken);
             setSignedIn(true);
             closemodal();
+            setSignedIn(true);
+
+            setIsModalOpen(false);
+
+            // Modern Pop-Up Notification
+            message.success({
+                content: `Login successfull! You can now shop the collection`,
+                duration: 3,
+                style: { marginTop: '10vh' },
+            });
 
         }).catch(error => {
             setErrorMessage(error.response.data.message)
@@ -74,6 +96,17 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
             localStorage.setItem("token", data.data.accessToken);
             setSignedIn(true);
             closemodal();
+            closemodal();
+            setSignedIn(true);
+
+            setIsModalOpen(false);
+
+            // Modern Pop-Up Notification
+            message.success({
+                content: `Register successfull! You can now shop the collection`,
+                duration: 3,
+                style: { marginTop: '10vh' },
+            });
 
         }).catch(error => {
             setErrorMessage(error.response.data.message)
@@ -120,7 +153,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
 
                 {/* Login Form */}
                 {activeTab === "login" && (
-                    <form className="auth-form" onSubmit={(e) => e.preventDefault()}>
+                    <form className="auth-form" onSubmit={handleLoginSubmit}>
                         <div className="input-group">
                             <label htmlFor="login-username">Username or Email</label>
                             <input
@@ -150,7 +183,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
                             />
                         </div>
 
-                        <button type="submit" className="submit-btn" onClick={handleLoginSubmit} >
+                        <button type="submit" className="submit-btn">
                             Login
                         </button>
                     </form>
@@ -158,7 +191,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
 
                 {/* Register Form */}
                 {activeTab === "register" && (
-                    <form className="auth-form" onSubmit={(e) => e.preventDefault()}>
+                    <form className="auth-form" onSubmit={handleRegisterSubmit}>
                         <div className="input-group">
                             <label htmlFor="reg-email">Email</label>
                             <input
@@ -207,7 +240,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
                             </p>
                         )}
 
-                        <button type="submit" className="submit-btn" onClick={handleRegisterSubmit} >
+                        <button type="submit" className="submit-btn">
                             Register
                         </button>
                     </form>

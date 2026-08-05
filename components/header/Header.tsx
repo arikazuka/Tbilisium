@@ -11,30 +11,42 @@ import { Dropdown, MenuProps } from "antd";
 
 type HeaderProps = {
     setIsModalOpen: (value: boolean) => void
-    setActiveTab: (value: 'login' | 'register') => void
+    setActiveTab: (value: any) => void
     signedIn: boolean
     setSignedIn: (value: boolean) => void
-    username: string
+    username?: string
+    wishlistCount?: number
+    cartCount?: number
 }
 
-const Header = ({ setIsModalOpen, setActiveTab, signedIn, setSignedIn, username }: HeaderProps) => {
-
-
+const Header = ({
+    setIsModalOpen,
+    setActiveTab,
+    signedIn,
+    setSignedIn,
+    username = "",
+    wishlistCount = 0,
+    cartCount = 0,
+}: HeaderProps) => {
 
     const handleClickLogin = () => {
         setIsModalOpen(true);
         setActiveTab("login");
     }
+
     const handleClickRegister = () => {
         setIsModalOpen(true);
         setActiveTab("register");
     }
 
     const handleLogout = () => {
-        localStorage.removeItem("token")
-        setSignedIn(false)
-
+        localStorage.removeItem("token");
+        setSignedIn(false);
     }
+
+    const initials = username
+        ? username.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2)
+        : "?";
 
     const userMenuItems: MenuProps['items'] = [
         {
@@ -52,9 +64,7 @@ const Header = ({ setIsModalOpen, setActiveTab, signedIn, setSignedIn, username 
             label: <Link href="/cart-page">Shopping Cart</Link>,
             icon: <ShoppingCartOutlined />,
         },
-        {
-            type: 'divider',
-        },
+        { type: 'divider' },
         {
             key: 'logout',
             label: 'Logout',
@@ -66,39 +76,38 @@ const Header = ({ setIsModalOpen, setActiveTab, signedIn, setSignedIn, username 
 
     return (
         <header className="header">
-            {/* Brand Logo & Title */}
+            {/* Brand */}
             <Link href="/" className="left" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <div className="icon" aria-label="Tbilisium Logo"></div>
+                <div className="icon" aria-label="Tbilisium Logo" />
                 <span className="brand-title">Tbilisium</span>
             </Link>
 
-            {/* Navigation Actions */}
+            {/* Nav */}
             <nav className="right">
                 {signedIn ? (
                     <div className="user-nav">
-                        {/* 1. Wishlist Icon Link */}
-                        <Link
-                            href="/wishlist-page"
-                            className="wishlist-btn"
-                            aria-label="Wishlist"
-                            title="Wishlist"
-                            style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
-                        >
+
+                        {/* Wishlist chip */}
+                        <Link href="/wishlist-page" className="wishlist-btn" aria-label="Wishlist">
                             ❤️
+                            {wishlistCount > 0 && (
+                                <span className="chip-count">{wishlistCount}</span>
+                            )}
                         </Link>
 
-                        {/* 2. Cart Icon Link */}
-                        <Link
-                            href="/cart-page"
-                            className="cart-btn"
-                            aria-label="Cart"
-                            title="Cart"
-                            style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
-                        >
+                        <div className="nav-sep" />
+
+                        {/* Cart chip */}
+                        <Link href="/cart-page" className="cart-btn" aria-label="Cart">
                             🛒
+                            {cartCount > 0 && (
+                                <span className="chip-count">{cartCount}</span>
+                            )}
                         </Link>
 
-                        {/* 3. Ant Design User Profile Dropdown */}
+                        <div className="nav-sep" />
+
+                        {/* Profile pill dropdown */}
                         <Dropdown
                             menu={{ items: userMenuItems }}
                             placement="bottomRight"
@@ -106,11 +115,12 @@ const Header = ({ setIsModalOpen, setActiveTab, signedIn, setSignedIn, username 
                             overlayClassName="tbilisium-dropdown"
                         >
                             <button type="button" className="user-profile-btn">
-                                <UserOutlined style={{ fontSize: '15px' }} />
-                                <span className="welcome-label">Welcome {username}</span>
-                                <DownOutlined style={{ fontSize: '10px', marginLeft: '2px' }} />
+                                <div className="user-avatar">{initials}</div>
+                                <span className="welcome-label">{username}</span>
+                                <DownOutlined style={{ fontSize: '8px', opacity: 0.6 }} />
                             </button>
                         </Dropdown>
+
                     </div>
                 ) : (
                     <>
@@ -127,4 +137,4 @@ const Header = ({ setIsModalOpen, setActiveTab, signedIn, setSignedIn, username 
     );
 };
 
-export default Header;  
+export default Header;

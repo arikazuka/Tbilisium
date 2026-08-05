@@ -1,14 +1,10 @@
 :root {
     --bg-saperavi: #3b0a12;
-    /* Deep Georgian Burgundy */
-    --accent-gold: #c5a059;
-    /* Antique Gold */
-    --accent-gold-hover: #dfb86e;
-    /* Brighter Gold for Hover */
+    --accent-gold: #e8b96a;
+    --accent-gold-hover: #f5d08a;
     --text-light: #f9f7f2;
-    /* Warm Off-White */
-    --border-gold: rgba(197, 160, 89, 0.25);
-    --gold-border-strong: rgba(197, 160, 89, 0.4);
+    --border-gold: rgba(232, 185, 106, 0.25);
+    --gold-border-strong: rgba(232, 185, 106, 0.35);
     --text-muted: #756e68;
 }
 
@@ -60,166 +56,146 @@
 .right {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 10px;
 }
 
-/* Secondary Action: Ghost Button */
-.btn-sign-in {
+/* ── Twin pill auth buttons ── */
+.btn-sign-in,
+.btn-sign-up {
     background: transparent;
-    border: 1px solid transparent;
-    color: var(--text-light);
-    font-size: 0.95rem;
-    font-weight: 500;
-    padding: 8px 18px;
-    border-radius: 6px;
+    border: 1.5px solid var(--gold-border-strong);
+    color: var(--accent-gold);
+    font-family: 'Georgia', serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 8px 22px;
+    border-radius: 100px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
 }
 
 .btn-sign-in:hover {
-    color: var(--accent-gold);
-    border-color: var(--border-gold);
+    background: rgba(232, 185, 106, 0.1);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold-hover);
+    transform: translateY(-1px);
 }
 
-/* Primary Action: Solid Gold CTA Button */
 .btn-sign-up {
-    background-color: var(--accent-gold);
-    color: var(--bg-saperavi);
-    border: 1px solid var(--accent-gold);
-    padding: 8px 22px;
-    font-size: 0.95rem;
-    font-weight: 700;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    letter-spacing: 0.5px;
+    background: var(--accent-gold);
+    color: #1a0508;
+    border-color: var(--accent-gold);
 }
 
 .btn-sign-up:hover {
-    background-color: var(--accent-gold-hover);
+    background: var(--accent-gold-hover);
     border-color: var(--accent-gold-hover);
+    color: #1a0508;
     transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(197, 160, 89, 0.35);
 }
 
-.btn-sign-up:active {
-    transform: translateY(0);
-}
-
-/* ==========================================
-   LOGGED IN USER NAV - TBILISIUM LUXURY STYLES
-   ========================================== */
-
+/* ── Signed-in nav wrapper ── */
 .user-nav {
     display: flex;
     align-items: center;
-    gap: 12px;
-}
-
-/* Premium Wishlist Button */
-.wishlist-btn {
-    position: relative;
-    background-color: var(--text-light);
-    border: 1px solid var(--gold-border-strong);
-    border-radius: 8px;
-    width: 42px;
-    height: 42px;
-    font-size: 1.05rem;
-    cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.wishlist-btn:hover {
-    border-color: var(--accent-gold);
-    background-color: rgba(197, 160, 89, 0.15);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(197, 160, 89, 0.2);
-}
-
-/* Premium Cart Button */
-.cart-btn {
-    position: relative;
-    background-color: var(--text-light);
-    border: 1px solid var(--gold-border-strong);
-    border-radius: 8px;
-    width: 42px;
-    height: 42px;
-    font-size: 1.1rem;
-    cursor: pointer;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* Subtle Gold Status Dot on Cart */
-.cart-btn::after {
-    content: '';
-    position: absolute;
-    top: 7px;
-    right: 7px;
-    width: 6px;
-    height: 6px;
-    background-color: var(--accent-gold);
-    border-radius: 50%;
-    box-shadow: 0 0 6px var(--accent-gold);
-}
-
-.cart-btn:hover {
-    border-color: var(--accent-gold);
-    background-color: rgba(197, 160, 89, 0.15);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(197, 160, 89, 0.2);
-}
-
-/* Luxury User Profile Button */
-.user-profile-btn {
-    display: flex;
-    align-items: center;
     gap: 10px;
-    background: linear-gradient(135deg, #3b0a12 0%, #28060c 100%);
-    color: var(--accent-gold);
-    border: 1px solid var(--accent-gold);
-    padding: 9px 18px;
-    border-radius: 8px;
+}
+
+/* ── Ghost icon chips (wishlist & cart) ── */
+.wishlist-btn,
+.cart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    color: rgba(249, 247, 242, 0.65);
+    font-size: 1.05rem;
+    padding: 4px 2px;
     cursor: pointer;
-    transition: all 0.25s ease;
-    box-shadow: 0 4px 12px rgba(59, 10, 18, 0.2);
+    text-decoration: none;
+    transition: color 0.18s ease;
+}
+
+.wishlist-btn:hover,
+.cart-btn:hover {
+    color: var(--accent-gold);
+}
+
+.chip-count {
+    font-size: 0.65rem;
+    font-weight: 700;
+    background: var(--accent-gold);
+    color: #1a0508;
+    border-radius: 100px;
+    padding: 1px 6px;
+    min-width: 16px;
+    text-align: center;
+    line-height: 1.6;
+    transition: background 0.18s ease;
+}
+
+.wishlist-btn:hover .chip-count,
+.cart-btn:hover .chip-count {
+    background: var(--accent-gold-hover);
+}
+
+/* ── Nav separator ── */
+.nav-sep {
+    width: 1px;
+    height: 18px;
+    background: rgba(232, 185, 106, 0.2);
+    margin: 0 2px;
+}
+
+/* ── User profile pill ── */
+.user-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: 1.5px solid var(--gold-border-strong);
+    color: var(--accent-gold);
+    padding: 7px 14px 7px 10px;
+    border-radius: 100px;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
 }
 
 .user-profile-btn:hover {
-    background: linear-gradient(135deg, #52121d 0%, #3b0a12 100%);
-    border-color: var(--accent-gold-hover);
+    background: rgba(232, 185, 106, 0.1);
+    border-color: var(--accent-gold);
     color: var(--accent-gold-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(59, 10, 18, 0.35), 0 0 8px rgba(197, 160, 89, 0.25);
+    transform: translateY(-1px);
 }
 
-/* High-End Label Styling */
+.user-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(232, 185, 106, 0.15);
+    border: 1px solid rgba(232, 185, 106, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--accent-gold);
+    flex-shrink: 0;
+    letter-spacing: 0;
+}
+
 .welcome-label {
     font-family: 'Georgia', serif;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-/* Logout Button */
-.logout-btn {
-    background: transparent;
-    color: var(--text-muted);
-    border: 1px solid var(--gold-border-strong);
-    padding: 9px 16px;
-    border-radius: 8px;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
-
-.logout-btn:hover {
-    background-color: var(--bg-saperavi);
-    color: var(--accent-gold);
-    border-color: var(--accent-gold);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(59, 10, 18, 0.2);
 }

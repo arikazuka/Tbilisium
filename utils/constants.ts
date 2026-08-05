@@ -5,8 +5,17 @@ export const apiEndpoints = {
     register: '/auth/register',
     getProducts: '/products',
     addToCart: '/cart/items',
-    addToWishlist: (id: number) => `/wishlist/${id}`,
-    getProduct: (id: number) => `/products/${id}`
+    addToWishlist: (id: number | string) => `/wishlist/${id}`,
+    removeWishlist: (id: number | string) => `/wishlist/${id}`,
+    getProduct: (id: number | string) => `/products/${id}`,
+    getWishlist: '/wishlist',
+    getCart: '/cart',
+    clearCart: '/cart',
+    updateCartItem: (itemId: number | string) => `/cart/items/${itemId}`,
+    removeCartItem: (itemId: number | string) => `/cart/items/${itemId}`,
+    applyCoupon: '/cart/coupon',
+    removeCoupon: '/cart/coupon',
+    getCoupons: '/coupons',
 }
 
 export const statusCodeRegex = /^4\d{2}$/

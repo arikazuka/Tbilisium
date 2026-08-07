@@ -8,6 +8,7 @@ import {
     DownOutlined
 } from '@ant-design/icons';
 import { Dropdown, MenuProps } from "antd";
+import { link } from "fs";
 
 type HeaderProps = {
     setIsModalOpen: (value: boolean) => void
@@ -67,7 +68,7 @@ const Header = ({
         { type: 'divider' },
         {
             key: 'logout',
-            label: 'Logout',
+            label: <Link href="/">Logout</Link>,
             icon: <LogoutOutlined />,
             danger: true,
             onClick: handleLogout,

@@ -35,7 +35,7 @@
     background-size: contain;
     background-repeat: no-repeat;
     background-position: center;
-    background-image: url(/app/assets/tbilisium-icon.png);
+    background-image: url('../../app/assets/tbilisium-icon.png');
     border-radius: 8px;
     transition: transform 0.2s ease;
 }

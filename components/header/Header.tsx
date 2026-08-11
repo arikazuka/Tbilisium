@@ -52,7 +52,7 @@ const Header = ({
     const userMenuItems: MenuProps['items'] = [
         {
             key: 'profile',
-            label: <Link href="/profile">My Profile</Link>,
+            label: <Link href="/profile-page">My Profile</Link>,
             icon: <UserOutlined />,
         },
         {

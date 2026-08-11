@@ -28,7 +28,8 @@ export default function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("login");
 
-
+  // New state for category selection pill buttons
+  const [activeCategory, setActiveCategory] = useState("All");
 
   const addToCart = (productId: number, quantity: number = 1) => {
     apiClient.post(apiEndpoints.addToCart, { productId: productId, quantity: quantity }).then(() => {
@@ -36,7 +37,6 @@ export default function Home() {
     }).catch(() => {
       error();
     })
-
   }
 
   const addToWishList = (id: number) => {
@@ -47,8 +47,6 @@ export default function Home() {
       error();
     })
   }
-
-
 
   useEffect(() => {
     const productResponse = apiClient.get(apiEndpoints.getProducts);
@@ -64,9 +62,13 @@ export default function Home() {
     }
   }, [])
 
-
   return (
-    <div>
+    <div className="main-wrapper">
+      {/* ─── NEW: Top Announcement Banner ─── */}
+      <div className="promo-announcement-bar">
+        <span>✨ Complimented Express Shipping on Orders Over $150 | Handcrafted in Tbilisi</span>
+      </div>
+
       <Header
         setIsModalOpen={setIsModalOpen}
         setActiveTab={setActiveTab}
@@ -74,7 +76,6 @@ export default function Home() {
         setSignedIn={setSignedIn}
         username={username}
       />
-
 
       {isModalOpen && <AuthModal
         setIsModalOpen={setIsModalOpen}
@@ -88,38 +89,116 @@ export default function Home() {
       {/* Product List Grid */}
       {signedIn ? (
         /* ================= LOGGED IN: PRODUCT GRID ================= */
-        <div className="productsGrid">
-          {(productsList.items || productsList)?.map((product: any) => (
-            <div key={product.id} className="productCard">
-              <Link
-                href={`/item-page/${product.id}`}
-                style={{ textDecoration: 'none', color: 'inherit' }}
-                onClick={() => setSelectedProductId(product.id)}
-              >
-                <img src={product.thumbnail} alt={product.title} />
-                <h3>{product.title}</h3>
-              </Link>
-              <p className="price">${product.price}</p>
+        <div className="ecommerce-main-content">
 
-              {/* Buttons Group */}
-              <div className="buttonGroup">
-                <button type="button" className="addToCartBtn" onClick={() => addToCart(product.id)}>
-                  Add to Cart
+          {/* ─── NEW: E-Commerce Hero Banner ─── */}
+          <section className="hero-promo-banner">
+            <div className="hero-promo-content">
+              <span className="promo-tag">Exclusive Collection</span>
+              <h2>Authentic Georgian Craftsmanship</h2>
+              <p>Explore centuries-old artisan traditions curated for contemporary living.</p>
+              <button type="button" className="promo-cta-btn">Explore Highlights</button>
+            </div>
+          </section>
+
+          {/* ─── NEW: Trust Badges / Value Props Bar ─── */}
+          <section className="value-props-bar">
+            <div className="value-prop-item"><span className="prop-icon">🚚</span><div><h4>Express Worldwide</h4><p>Fully insured delivery</p></div></div>
+            <div className="value-prop-item"><span className="prop-icon">✨</span><div><h4>100% Authentic</h4><p>Handcrafted by Georgian masters</p></div></div>
+            <div className="value-prop-item"><span className="prop-icon">🔒</span><div><h4>Secure Payments</h4><p>Encrypted checkout</p></div></div>
+            <div className="value-prop-item"><span className="prop-icon">🎁</span><div><h4>Signature Packaging</h4><p>Ready for luxury gifting</p></div></div>
+          </section>
+
+          {/* ─── NEW: Category Pills & Header Controls ─── */}
+          <section className="catalog-header-section">
+            <div className="catalog-title-group">
+              <h2>Curated Catalog</h2>
+              <span className="catalog-count">{((productsList.items || productsList) || []).length} Items Available</span>
+            </div>
+            <div className="category-pills">
+              {["All", "Jewelry", "Home & Decor", "Fashion", "Art & Collectibles"].map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`category-pill ${activeCategory === cat ? 'active' : ''}`}
+                  onClick={() => setActiveCategory(cat)}
+                >
+                  {cat}
                 </button>
-                <button type="button" className="wishlistBtn" onClick={() => addToWishList(product.id)}>
-                  Add to wishlist
-                </button>
+              ))}
+            </div>
+          </section>
+
+          {/* ─── YOUR ORIGINAL PRODUCT GRID MAP (with subtle card tags added) ─── */}
+          <div className="productsGrid">
+            {(productsList.items || productsList)?.map((product: any) => (
+              <div key={product.id} className="productCard">
+
+                {/* NEW: Stock Badge Overlay */}
+                <span className="product-badge">In Stock</span>
+
                 <Link
                   href={`/item-page/${product.id}`}
-                  className="watchItemBtn"
-                  style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                  style={{ textDecoration: 'none', color: 'inherit' }}
                   onClick={() => setSelectedProductId(product.id)}
                 >
-                  Watch Item
+                  <div className="product-image-container">
+                    <img src={product.thumbnail} alt={product.title} />
+                  </div>
+
+                  <div className="product-details">
+                    {/* NEW: Category Tag */}
+                    <span className="product-category-tag">
+                      {typeof product.category === 'string' ? product.category : product.category?.name || 'Artisan Collection'}
+                    </span>
+
+                    <h3>{product.title}</h3>
+
+                    {/* NEW: Star Rating display */}
+                    <div className="product-rating-row">
+                      <span className="stars">★★★★★</span>
+                      <span className="rating-score">4.9</span>
+                    </div>
+                  </div>
                 </Link>
+
+                <p className="price">${product.price}</p>
+
+                {/* ─── YOUR ORIGINAL BUTTON GROUP (100% UNTOUCHED) ─── */}
+                <div className="buttonGroup">
+                  <button type="button" className="addToCartBtn" onClick={() => addToCart(product.id)}>
+                    Add to Cart
+                  </button>
+                  <button type="button" className="wishlistBtn" onClick={() => addToWishList(product.id)}>
+                    Add to wishlist
+                  </button>
+                  <Link
+                    href={`/item-page/${product.id}`}
+                    className="watchItemBtn"
+                    style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                    onClick={() => setSelectedProductId(product.id)}
+                  >
+                    Watch Item
+                  </Link>
+                </div>
+
+              </div>
+            ))}
+          </div>
+
+          {/* ─── NEW: Newsletter Block ─── */}
+          <section className="newsletter-section">
+            <div className="newsletter-card">
+              <span className="newsletter-badge">Join The Guild</span>
+              <h3>Receive Private Collection Drops</h3>
+              <p>Be the first to access limited artisan releases and private events.</p>
+              <div className="newsletter-form">
+                <input type="email" placeholder="Enter your email address..." />
+                <button type="button">Subscribe</button>
               </div>
             </div>
-          ))}
+          </section>
+
         </div>
       ) : (
         /* ================= LOGGED OUT: TBILISI STORY HERO ================= */
@@ -130,6 +209,15 @@ export default function Home() {
             <p className="story-description">
               Inspired by the cobblestone streets, vibrant balcony architectures, and centuries-old artisan traditions of Tbilisi, Georgia. We curate unique pieces that celebrate authentic heritage and timeless design.
             </p>
+
+            {/* NEW: Quick Stats Accent Row */}
+            <div className="hero-stats-row">
+              <div className="stat-item"><h3>100%</h3><p>Authentic Crafts</p></div>
+              <div className="stat-divider"></div>
+              <div className="stat-item"><h3>250+</h3><p>Master Artisans</p></div>
+              <div className="stat-divider"></div>
+              <div className="stat-item"><h3>15k+</h3><p>Happy Collectors</p></div>
+            </div>
 
             {/* Feature Highlights */}
             <div className="story-features">

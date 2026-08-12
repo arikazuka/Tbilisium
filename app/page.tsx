@@ -11,12 +11,19 @@ import { apiEndpoints, BASE_URL, statusCodeRegex } from "@/utils/constants";
 import { message } from 'antd';
 
 export default function Home() {
-  const success = () => {
+  const addToCartSuccess = () => {
     message.success('Added to cart!');
   };
 
-  const error = () => {
+  const addToCartError = () => {
     message.error('Error adding to cart!');
+  };
+  const addToWishListSuccess = () => {
+    message.success('Added to wishlist!');
+  };
+
+  const addToWishListError = () => {
+    message.error('Error adding to wishlist!');
   };
 
   const [selectedProductId, setSelectedProductId] = useState("");
@@ -33,27 +40,33 @@ export default function Home() {
 
   const addToCart = (productId: number, quantity: number = 1) => {
     apiClient.post(apiEndpoints.addToCart, { productId: productId, quantity: quantity }).then(() => {
-      success();
-    }).catch(() => {
-      error();
+      addToCartSuccess();
+    }).catch((err) => {
+      message.error(err.response.data.message);
+      setTimeout(() => {
+        addToCartError();
+      }, 2000);
     })
   }
 
   const addToWishList = (id: number) => {
     apiClient.post(apiEndpoints.addToWishlist(id)).then(() => {
-      success();
-      console.log("added to wishlist")
-    }).catch(() => {
-      error();
+      addToWishListSuccess();
+    }).catch((err) => {
+      message.error(err.response.data.message);
+      setTimeout(() => {
+        addToWishListError();
+      }, 2000);
     })
   }
 
   useEffect(() => {
     const productResponse = apiClient.get(apiEndpoints.getProducts);
-    productResponse.then(data => setProductsList(data.data)).catch(err => console.log(err))
+    productResponse.then(data => {
+      console.log(data.data, "products list")
+      setProductsList(data.data)
+    }).catch(err => console.log(err))
   }, [])
-
-  console.log(productsList)
 
   useEffect(() => {
     const token = localStorage.getItem("token")
@@ -135,7 +148,7 @@ export default function Home() {
               <div key={product.id} className="productCard">
 
                 {/* NEW: Stock Badge Overlay */}
-                <span className="product-badge">In Stock</span>
+                <span className="product-badge">{product.stock && product.stock !== null ? product.stock : "0"} In Stock</span>
 
                 <Link
                   href={`/item-page/${product.id}`}
@@ -157,7 +170,7 @@ export default function Home() {
                     {/* NEW: Star Rating display */}
                     <div className="product-rating-row">
                       <span className="stars">★★★★★</span>
-                      <span className="rating-score">4.9</span>
+                      <span className="rating-score">{product.rating ? product.rating : "0"}</span>
                     </div>
                   </div>
                 </Link>

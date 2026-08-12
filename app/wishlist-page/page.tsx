@@ -54,8 +54,11 @@ const WishlistPage = () => {
     const addToCart = (productId: number, quantity: number = 1) => {
         apiClient.post(apiEndpoints.addToCart, { productId: productId, quantity: quantity }).then(() => {
             success();
-        }).catch(() => {
-            error();
+        }).catch((err) => {
+            message.error(err.response.data.message);
+            setTimeout(() => {
+                error();
+            }, 2000);
         })
 
     }

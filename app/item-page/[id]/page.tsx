@@ -46,8 +46,11 @@ export default function ItemPage() {
     const addToCart = (productId: number | string, quantity: number = 1) => {
         apiClient.post(apiEndpoints.addToCart, { productId: productId, quantity: quantity }).then(() => {
             success();
-        }).catch(() => {
-            error();
+        }).catch((err) => {
+            message.error(err.response.data.message);
+            setTimeout(() => {
+                error();
+            }, 2000);
         })
 
     }
@@ -55,8 +58,11 @@ export default function ItemPage() {
     const addToWishList = (id: number | string) => {
         apiClient.post(apiEndpoints.addToWishlist(id)).then(() => {
             successWishlist();
-        }).catch(() => {
-            errorWishlist();
+        }).catch((err) => {
+            message.error(err.response.data.message);
+            setTimeout(() => {
+                errorWishlist();
+            }, 2000);
         })
     }
     // Check token on mount

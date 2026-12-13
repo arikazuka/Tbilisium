@@ -179,6 +179,8 @@ export default function CartPage() {
                                                 <img
                                                     src={product.thumbnail || product.images?.[0] || product.image || "https://placehold.co/100x100/211216/c5a059?text=Product"}
                                                     alt={product.title || "Product"}
+                                                    loading="lazy"
+                                                    decoding="async"
                                                 />
                                             </div>
 

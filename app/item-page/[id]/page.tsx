@@ -165,6 +165,9 @@ export default function ItemPage() {
                     <img
                         src={product.thumbnail || product.images?.[0]}
                         alt={product.title || "Product Visual"}
+                        width={1000}
+                        height={1000}
+                        fetchPriority="high"
                     />
                 </div>
 

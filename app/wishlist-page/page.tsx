@@ -130,6 +130,8 @@ const WishlistPage = () => {
                                         <img
                                             src={product.thumbnail || product.images?.[0] || product.image || "https://placehold.co/400x400/211216/c5a059?text=Product"}
                                             alt={product.title || "Product"}
+                                            loading="lazy"
+                                            decoding="async"
                                         />
                                     </div>
 

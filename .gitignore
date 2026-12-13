@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Original Gemini pictures (about 49 MB). The optimized copies live in public/images
+app/assets/Gemini_Generated_Image_*

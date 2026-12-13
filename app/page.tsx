@@ -219,7 +219,7 @@ export default function Home() {
                   onClick={() => setSelectedProductId(product.id)}
                 >
                   <div className="product-image-container">
-                    <img src={product.thumbnail} alt={product.title} />
+                    <img src={product.thumbnail} alt={product.title} width={1000} height={1000} loading="lazy" decoding="async" />
                   </div>
 
                   <div className="product-details">

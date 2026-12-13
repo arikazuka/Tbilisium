@@ -3,6 +3,7 @@
 import AuthModal from "@/components/auth-modal/AuthModal";
 import Header from "@/components/header/Header";
 import { useEffect, useState } from "react";
+import { message } from "antd";
 import "./profileStyle.css";
 import { apiClient } from "@/apiClient/apilClient"
 import { apiEndpoints } from "@/utils/constants"
@@ -25,6 +26,68 @@ export default function ProfilePage() {
         }
     }, []);
 
+
+    // Profile data comes from the backend (GET /auth/me)
+    const [name, setName] = useState("");
+    const [phone, setPhone] = useState("");
+    const [avatarUrl, setAvatarUrl] = useState("");
+    const [currentPassword, setCurrentPassword] = useState("");
+    const [newPassword, setNewPassword] = useState("");
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        if (!signedIn) return;
+        apiClient.get(apiEndpoints.getProfile).then(res => {
+            setName(res.data.name || "");
+            setPhone(res.data.phone || "");
+            setAvatarUrl(res.data.avatarUrl || "");
+        });
+    }, [signedIn]);
+
+    // Tell the header to reload the name / avatar
+    const refreshHeader = () => window.dispatchEvent(new Event("profile-updated"));
+
+    const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        const form = new FormData();
+        form.append("file", file);
+
+        try {
+            const upload = await apiClient.post(apiEndpoints.upload, form);
+            await apiClient.patch(apiEndpoints.updateProfile, { avatarUrl: upload.data.url });
+            setAvatarUrl(upload.data.url);
+            setError("");
+            refreshHeader();
+        } catch (err: any) {
+            setError(String(err.response?.data?.message));
+        }
+    };
+
+    const handleSaveProfile = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        try {
+            await apiClient.patch(apiEndpoints.updateProfile, { name, phone });
+            setError("");
+            refreshHeader();
+        } catch (err: any) {
+            setError(String(err.response?.data?.message));
+        }
+    };
+
+    const handleChangePassword = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        try {
+            await apiClient.post(apiEndpoints.changePassword, { currentPassword, newPassword });
+            setCurrentPassword("");
+            setNewPassword("");
+            setError("");
+            message.success("Password updated");
+        } catch (err: any) {
+            setError(String(err.response?.data?.message));
+        }
+    };
 
     useEffect(() => {
         apiClient.get(apiEndpoints.getWishlist)
@@ -88,17 +151,16 @@ export default function ProfilePage() {
                     <div className="avatar-header">
                         <div className="avatar-info">
                             <div className="avatar-circle">
-                                <img src="/default-avatar.png" alt="Avatar" />
+                                {avatarUrl
+                                    ? <img src={avatarUrl} alt="Avatar" />
+                                    : <span className="avatar-initial">{name.charAt(0).toUpperCase() || "?"}</span>}
                             </div>
-                            <div className="avatar-skeleton">
-                                <div className="line line-long"></div>
-                                <div className="line line-short"></div>
-                            </div>
+                            <div>{name}</div>
                         </div>
                         <label htmlFor="avatar-file-input" className="change-btn">
                             Change
                         </label>
-                        <input id="avatar-file-input" type="file" accept="image/*" hidden />
+                        <input id="avatar-file-input" type="file" accept="image/*" hidden onChange={handleAvatarChange} />
                     </div>
 
                     {/* Progress Bar Placeholder (Uncomment/Toggle when implementing upload state) */}
@@ -109,17 +171,18 @@ export default function ProfilePage() {
                     */}
 
                     {/* Error State Badges (Uncomment to view/style state variants) */}
-                    {/* <div className="error-alert">400 Bad Request: File too large (Max 2 MB)</div> */}
-                    {/* <div className="error-alert">400 Bad Request: File must be an image</div> */}
+                    {error && <div className="error-alert">{error}</div>}
 
                     {/* 2. Editable Name & Phone Form */}
-                    <form className="profile-form">
+                    <form className="profile-form" onSubmit={handleSaveProfile}>
                         <div className="form-field">
                             <label htmlFor="name-input">NAME</label>
                             <input
                                 id="name-input"
                                 type="text"
                                 placeholder="John Doe"
+                                value={name}
+                                onChange={(e) => setName(e.target.value)}
                             />
                         </div>
 
@@ -129,6 +192,8 @@ export default function ProfilePage() {
                                 id="phone-input"
                                 type="tel"
                                 placeholder="+995 555 00 00 00"
+                                value={phone}
+                                onChange={(e) => setPhone(e.target.value)}
                             />
                         </div>
 
@@ -156,15 +221,15 @@ export default function ProfilePage() {
                     <div className="password-section">
                         <h2 className="section-title">CHANGE PASSWORD</h2>
 
-                        {/* <div className="error-alert">400 Bad Request: Wrong current password</div> */}
-
-                        <form className="profile-form">
+                        <form className="profile-form" onSubmit={handleChangePassword}>
                             <div className="form-field">
                                 <label htmlFor="current-password">CURRENT PASSWORD</label>
                                 <input
                                     id="current-password"
                                     type="password"
                                     placeholder="••••••••"
+                                    value={currentPassword}
+                                    onChange={(e) => setCurrentPassword(e.target.value)}
                                 />
                             </div>
 
@@ -174,6 +239,8 @@ export default function ProfilePage() {
                                     id="new-password"
                                     type="password"
                                     placeholder="••••••••"
+                                    value={newPassword}
+                                    onChange={(e) => setNewPassword(e.target.value)}
                                 />
                             </div>
 

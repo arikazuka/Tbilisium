@@ -1,4 +1,9 @@
+'use client';
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { apiClient } from "@/apiClient/apilClient";
+import { apiEndpoints } from "@/utils/constants";
 import "./header.styles.css";
 import {
     UserOutlined,
@@ -45,8 +50,28 @@ const Header = ({
         setSignedIn(false);
     }
 
-    const initials = username
-        ? username.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2)
+    // Name and avatar come from the backend (GET /auth/me)
+    const [name, setName] = useState("");
+    const [avatarUrl, setAvatarUrl] = useState("");
+
+    useEffect(() => {
+        if (!signedIn) return;
+
+        const loadProfile = () => {
+            apiClient.get(apiEndpoints.getProfile).then(res => {
+                setName(res.data.name || "");
+                setAvatarUrl(res.data.avatarUrl || "");
+            });
+        };
+
+        loadProfile();
+        // The profile page fires this event after saving
+        window.addEventListener("profile-updated", loadProfile);
+        return () => window.removeEventListener("profile-updated", loadProfile);
+    }, [signedIn]);
+
+    const initials = name
+        ? name.split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2)
         : "?";
 
     const userMenuItems: MenuProps['items'] = [
@@ -116,8 +141,12 @@ const Header = ({
                             overlayClassName="tbilisium-dropdown"
                         >
                             <button type="button" className="user-profile-btn">
-                                <div className="user-avatar">{initials}</div>
-                                <span className="welcome-label">{username}</span>
+                                <div className="user-avatar">
+                                    {avatarUrl
+                                        ? <img src={avatarUrl} alt="" className="avatar-img" />
+                                        : initials}
+                                </div>
+                                <span className="welcome-label">{name}</span>
                                 <DownOutlined style={{ fontSize: '8px', opacity: 0.6 }} />
                             </button>
                         </Dropdown>

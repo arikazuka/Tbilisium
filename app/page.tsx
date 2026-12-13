@@ -27,14 +27,11 @@ export default function Home() {
   };
 
   const [selectedProductId, setSelectedProductId] = useState("");
-
   const [username, setUsername] = useState("");
-
   const [signedIn, setSignedIn] = useState(false);
   const [productsList, setProductsList] = useState<any>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("login");
-
   // New state for category selection pill buttons
   const [activeCategory, setActiveCategory] = useState("All");
 
@@ -59,6 +56,16 @@ export default function Home() {
       }, 2000);
     })
   }
+
+  const [categories, setCategories] = useState<any[]>([]);
+  const allProducts = productsList.items || productsList || [];
+  const visibleProducts = activeCategory === "All"
+    ? allProducts
+    : allProducts.filter((product: any) => product.category?.name === activeCategory);
+
+  useEffect(() => {
+    apiClient.get(apiEndpoints.getCategories).then(res => setCategories(res.data));
+  }, [])
 
   useEffect(() => {
     const productResponse = apiClient.get(apiEndpoints.getProducts);
@@ -126,10 +133,10 @@ export default function Home() {
           <section className="catalog-header-section">
             <div className="catalog-title-group">
               <h2>Curated Catalog</h2>
-              <span className="catalog-count">{((productsList.items || productsList) || []).length} Items Available</span>
+              <span className="catalog-count">{visibleProducts.length} Items Available</span>
             </div>
             <div className="category-pills">
-              {["All", "Jewelry", "Home & Decor", "Fashion", "Art & Collectibles"].map((cat) => (
+              {["All", ...categories.map((c) => c.name)].map((cat) => (
                 <button
                   key={cat}
                   type="button"
@@ -144,7 +151,7 @@ export default function Home() {
 
           {/* ─── YOUR ORIGINAL PRODUCT GRID MAP (with subtle card tags added) ─── */}
           <div className="productsGrid">
-            {(productsList.items || productsList)?.map((product: any) => (
+            {visibleProducts.map((product: any) => (
               <div key={product.id} className="productCard">
 
                 {/* NEW: Stock Badge Overlay */}
@@ -175,7 +182,12 @@ export default function Home() {
                   </div>
                 </Link>
 
-                <p className="price">${product.price}</p>
+                <p className="price">
+                  ${product.discountedPrice}
+                  {product.discountPercentage > 0 && (
+                    <s style={{ opacity: 0.5, marginLeft: 8, fontSize: "0.85em" }}>${product.price}</s>
+                  )}
+                </p>
 
                 {/* ─── YOUR ORIGINAL BUTTON GROUP (100% UNTOUCHED) ─── */}
                 <div className="buttonGroup">

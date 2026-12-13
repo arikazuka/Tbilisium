@@ -1,3 +1,10 @@
+/* Remove the browser's white page margin on admin pages */
+body:has(.admin-shell),
+body:has(.admin-center) {
+    margin: 0;
+    background-color: #140c0f;
+}
+
 /* ==========================================
    Admin shell
    ========================================== */

@@ -176,8 +176,8 @@ export default function Home() {
 
                     {/* NEW: Star Rating display */}
                     <div className="product-rating-row">
-                      <span className="stars">★★★★★</span>
-                      <span className="rating-score">{product.rating ? product.rating : "0"}</span>
+                      <span className="stars">{"★".repeat(Math.round(product.rating || 0)) + "☆".repeat(5 - Math.round(product.rating || 0))}</span>
+                      <span className="rating-score">{(product.rating || 0).toFixed(1)}</span>
                     </div>
                   </div>
                 </Link>
@@ -185,7 +185,7 @@ export default function Home() {
                 <p className="price">
                   ${product.discountedPrice}
                   {product.discountPercentage > 0 && (
-                    <s style={{ opacity: 0.5, marginLeft: 8, fontSize: "0.85em" }}>${product.price}</s>
+                    <s>${product.price}</s>
                   )}
                 </p>
 

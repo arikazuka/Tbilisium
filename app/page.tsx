@@ -150,7 +150,13 @@ export default function Home() {
               <span className="promo-tag">Exclusive Collection</span>
               <h2>Authentic Georgian Craftsmanship</h2>
               <p>Explore centuries-old artisan traditions curated for contemporary living.</p>
-              <button type="button" className="promo-cta-btn">Explore Highlights</button>
+              <button
+                type="button"
+                className="promo-cta-btn"
+                onClick={() => document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" })}
+              >
+                Explore Highlights
+              </button>
             </div>
           </section>
 
@@ -163,6 +169,8 @@ export default function Home() {
           </section>
 
           {/* ─── NEW: Category Pills & Header Controls ─── */}
+          {/* Scroll target for the hero button (offset for the sticky header) */}
+          <div id="catalog" style={{ scrollMarginTop: 90 }} />
           <CatalogToolbar count={visibleProducts.length} onChange={setCatalogQuery} />
 
           {isRecommendedTab && (

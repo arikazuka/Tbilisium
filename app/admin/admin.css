@@ -1,20 +1,27 @@
+/* ==========================================
+   Admin shell
+   ========================================== */
 .admin-shell {
     min-height: 100vh;
     display: flex;
-    background-color: #140c0f;
+    background:
+        radial-gradient(circle at 85% 0%, rgba(197, 160, 89, 0.07) 0%, transparent 45%),
+        #140c0f;
     color: #f1e6d0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
 }
 
+/* ---------- Sidebar ---------- */
 .admin-sidebar {
-    width: 230px;
+    width: 260px;
     flex-shrink: 0;
-    background-color: #3b0a12;
+    background: linear-gradient(180deg, #4a0e18 0%, #2c0710 100%);
     border-right: 1px solid rgba(197, 160, 89, 0.25);
-    padding: 24px 16px;
+    padding: 32px 18px 24px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
     position: sticky;
     top: 0;
     height: 100vh;
@@ -22,129 +29,293 @@
 
 .admin-brand {
     font-family: Georgia, serif;
-    font-size: 1.3rem;
-    letter-spacing: 2px;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
     color: #e8b96a;
-    padding: 0 12px 4px;
+    padding: 0 14px 2px;
 }
 
 .admin-brand-sub {
     font-size: 0.7rem;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
     color: #a38c7e;
-    padding: 0 12px 20px;
+    padding: 0 14px 28px;
     text-transform: uppercase;
 }
 
 .admin-link {
-    padding: 10px 12px;
-    border-radius: 8px;
-    color: #f1e6d0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: #e6d9c0;
     text-decoration: none;
-    font-size: 0.9rem;
-    transition: background 0.2s;
+    font-size: 0.95rem;
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.admin-link .anticon {
+    font-size: 1.1rem;
+    opacity: 0.75;
 }
 
 .admin-link:hover {
-    background: rgba(197, 160, 89, 0.12);
+    background: rgba(197, 160, 89, 0.1);
+    color: #fff;
 }
 
 .admin-link.active {
-    background: rgba(197, 160, 89, 0.2);
+    background: rgba(197, 160, 89, 0.16);
+    border-left-color: #e8b96a;
     color: #e8b96a;
     font-weight: 700;
 }
 
-.admin-sidebar-footer {
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+.admin-link.active .anticon {
+    opacity: 1;
 }
 
+.admin-sidebar-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid rgba(197, 160, 89, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* ---------- Main area ---------- */
 .admin-main {
     flex: 1;
     min-width: 0;
-    padding: 32px 40px;
+    padding: 44px 56px 64px;
+}
+
+.admin-main > * {
+    max-width: 1320px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .admin-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 24px;
-    padding-bottom: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
     border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+    position: relative;
+}
+
+/* gold accent line, same as the wishlist page */
+.admin-title::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, #c5a059, transparent);
+    box-shadow: 0 0 10px rgba(197, 160, 89, 0.5);
 }
 
 .admin-title h1 {
-    font-size: 1.6rem;
+    font-size: 2rem;
     font-weight: 800;
-    color: #ffffff;
+    letter-spacing: 0.3px;
+    color: #fff;
 }
 
 .admin-toolbar {
     display: flex;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
     flex-wrap: wrap;
 }
 
+/* ---------- Tables as cards ---------- */
+.admin-main .ant-table-wrapper {
+    background: #1b0f13;
+    border: 1px solid rgba(197, 160, 89, 0.18);
+    border-radius: 16px;
+    padding: 6px 6px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.admin-main .ant-table {
+    background: transparent;
+}
+
+.admin-main .ant-table-thead > tr > th {
+    background: transparent !important;
+    color: #c5a059 !important;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+}
+
+.admin-main .ant-table-thead > tr > th::before {
+    display: none !important;
+}
+
+.admin-main .ant-table-tbody > tr > td {
+    padding: 18px;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.08);
+    transition: background 0.2s ease;
+}
+
+.admin-main .ant-table-tbody > tr:last-child > td {
+    border-bottom: none;
+}
+
+.admin-main .ant-table-tbody > tr:hover > td {
+    background: rgba(197, 160, 89, 0.06) !important;
+}
+
+.admin-main .ant-pagination {
+    padding: 0 18px;
+}
+
+/* Small cards inside tables (dashboard) */
+.admin-main .ant-card .ant-table-wrapper {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* ---------- Product cell ---------- */
+.product-cell {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.product-cell-title {
+    font-weight: 700;
+    color: #fff;
+    font-size: 0.98rem;
+}
+
+.product-cell-sub {
+    color: #a38c7e;
+    font-size: 0.82rem;
+    margin-top: 2px;
+}
+
+.admin-thumb {
+    width: 52px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    flex-shrink: 0;
+}
+
+.price-now {
+    font-weight: 800;
+    color: #e8b96a;
+    font-size: 1rem;
+}
+
+.price-old {
+    margin-left: 8px;
+    opacity: 0.5;
+    text-decoration: line-through;
+    font-size: 0.85rem;
+}
+
+.price-off {
+    display: block;
+    font-size: 0.75rem;
+    color: #7bc47f;
+    margin-top: 2px;
+}
+
+/* ---------- Dashboard ---------- */
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.admin-main .ant-card {
+    background: #1b0f13;
+    border: 1px solid rgba(197, 160, 89, 0.18);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.admin-main .ant-card-head {
+    border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+    color: #e8b96a;
+    letter-spacing: 0.5px;
+}
+
+.admin-main .ant-statistic-title {
+    color: #a38c7e;
+    font-size: 0.8rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.admin-main .ant-statistic-content {
+    color: #e8b96a;
+    font-weight: 800;
+    font-size: 2rem;
+}
+
+.admin-two {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 20px;
+}
+
+/* ---------- Login ---------- */
 .admin-center {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #140c0f;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.1) 0%, transparent 50%),
+        #140c0f;
     padding: 20px;
 }
 
 .admin-login-card {
     width: 100%;
-    max-width: 380px;
-    background: #3b2127;
+    max-width: 400px;
+    background: radial-gradient(circle at top right, rgba(197, 160, 89, 0.06) 0%, transparent 70%), #3b2127;
     border: 1px solid rgba(197, 160, 89, 0.25);
-    border-radius: 16px;
-    padding: 32px;
+    border-radius: 18px;
+    padding: 36px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
 }
 
 .admin-login-card h1 {
     font-family: Georgia, serif;
     color: #e8b96a;
-    font-size: 1.5rem;
+    font-size: 1.7rem;
     margin-bottom: 4px;
 }
 
 .admin-login-card p {
     color: #a38c7e;
-    margin-bottom: 20px;
-    font-size: 0.85rem;
-}
-
-.admin-thumb {
-    width: 44px;
-    height: 54px;
-    object-fit: cover;
-    border-radius: 6px;
-    border: 1px solid rgba(197, 160, 89, 0.3);
-}
-
-.admin-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 16px;
     margin-bottom: 24px;
 }
 
-.admin-two {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 16px;
-}
-
-@media (max-width: 800px) {
+@media (max-width: 900px) {
     .admin-shell { flex-direction: column; }
-    .admin-sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; }
-    .admin-sidebar-footer { margin-top: 0; flex-direction: row; }
-    .admin-main { padding: 20px 16px; }
+    .admin-sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; padding: 16px; }
+    .admin-brand-sub { display: none; }
+    .admin-sidebar-footer { margin-top: 0; padding-top: 0; border-top: none; flex-direction: row; }
+    .admin-main { padding: 24px 16px 48px; }
+    .admin-two { grid-template-columns: 1fr; }
 }

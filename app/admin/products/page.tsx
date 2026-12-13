@@ -82,15 +82,41 @@ export default function ProductsPage() {
                 dataSource={products}
                 pagination={{ current: page, pageSize: 10, total, onChange: setPage, showSizeChanger: false }}
                 columns={[
-                    { title: "", dataIndex: "thumbnail", width: 70, render: (src) => <img src={src} alt="" className="admin-thumb" /> },
-                    { title: "Title", dataIndex: "title" },
-                    { title: "Category", dataIndex: ["category", "name"] },
-                    { title: "Brand", dataIndex: "brand" },
-                    { title: "Price", dataIndex: "price", render: (p) => `$${p}` },
-                    { title: "Discount", dataIndex: "discountPercentage", render: (d) => (d ? `${d}%` : "-") },
-                    { title: "Stock", dataIndex: "stock", render: (n) => <Tag color={n === 0 ? "red" : n <= 1 ? "gold" : "green"}>{n}</Tag> },
+                    {
+                        title: "Product",
+                        render: (_, product) => (
+                            <div className="product-cell">
+                                <img src={product.thumbnail} alt="" className="admin-thumb" />
+                                <div>
+                                    <div className="product-cell-title">{product.title}</div>
+                                    <div className="product-cell-sub">{product.brand}</div>
+                                </div>
+                            </div>
+                        ),
+                    },
+                    { title: "Category", dataIndex: ["category", "name"], render: (name) => <Tag>{name}</Tag> },
+                    {
+                        title: "Price",
+                        render: (_, product) => (
+                            <>
+                                <span className="price-now">${product.discountedPrice}</span>
+                                {product.discountPercentage > 0 && <span className="price-old">${product.price}</span>}
+                                {product.discountPercentage > 0 && <span className="price-off">{product.discountPercentage}% off</span>}
+                            </>
+                        ),
+                    },
+                    {
+                        title: "Stock",
+                        dataIndex: "stock",
+                        render: (n) => (
+                            <Tag color={n === 0 ? "red" : n === 1 ? "gold" : "green"}>
+                                {n === 0 ? "Sold out" : n === 1 ? "Only 1 left" : `${n} in stock`}
+                            </Tag>
+                        ),
+                    },
                     {
                         title: "",
+                        align: "right",
                         render: (_, product) => (
                             <Space>
                                 <Button size="small" onClick={() => openForm(product)}>Edit</Button>

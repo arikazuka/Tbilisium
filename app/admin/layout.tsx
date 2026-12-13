@@ -6,15 +6,25 @@ import { usePathname } from "next/navigation";
 import { Button, ConfigProvider, Form, Input, message, theme } from "antd";
 import { apiClient } from "@/apiClient/apilClient";
 import { apiEndpoints } from "@/utils/constants";
+import {
+    AppstoreOutlined,
+    DashboardOutlined,
+    GiftOutlined,
+    LogoutOutlined,
+    ShoppingOutlined,
+    TagsOutlined,
+    TeamOutlined,
+    UnorderedListOutlined,
+} from "@ant-design/icons";
 import "./admin.css";
 
 const links = [
-    { href: "/admin", label: "Dashboard" },
-    { href: "/admin/products", label: "Products" },
-    { href: "/admin/categories", label: "Categories" },
-    { href: "/admin/orders", label: "Orders" },
-    { href: "/admin/users", label: "Users" },
-    { href: "/admin/coupons", label: "Coupons" },
+    { href: "/admin", label: "Dashboard", icon: <DashboardOutlined /> },
+    { href: "/admin/products", label: "Products", icon: <ShoppingOutlined /> },
+    { href: "/admin/categories", label: "Categories", icon: <AppstoreOutlined /> },
+    { href: "/admin/orders", label: "Orders", icon: <UnorderedListOutlined /> },
+    { href: "/admin/users", label: "Users", icon: <TeamOutlined /> },
+    { href: "/admin/coupons", label: "Coupons", icon: <GiftOutlined /> },
 ];
 
 const themeConfig = {
@@ -26,7 +36,13 @@ const themeConfig = {
         colorBgElevated: "#2b171c",
         colorBorder: "rgba(197, 160, 89, 0.25)",
         colorTextBase: "#f1e6d0",
-        borderRadius: 8,
+        borderRadius: 10,
+        fontSize: 15,
+    },
+    components: {
+        Button: { primaryColor: "#140c0f", fontWeight: 600, controlHeight: 38 },
+        Input: { controlHeight: 38 },
+        Select: { controlHeight: 38 },
     },
 };
 
@@ -107,12 +123,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                             href={link.href}
                             className={`admin-link ${pathname === link.href ? "active" : ""}`}
                         >
+                            {link.icon}
                             {link.label}
                         </Link>
                     ))}
                     <div className="admin-sidebar-footer">
-                        <Link href="/" className="admin-link">← View store</Link>
-                        <a className="admin-link" onClick={handleLogout} style={{ cursor: "pointer" }}>Log out</a>
+                        <Link href="/" className="admin-link"><ShoppingOutlined />View store</Link>
+                        <a className="admin-link" onClick={handleLogout} style={{ cursor: "pointer" }}><LogoutOutlined />Log out</a>
                     </div>
                 </aside>
                 <main className="admin-main">{children}</main>

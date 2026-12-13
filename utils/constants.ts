@@ -24,6 +24,9 @@ export const apiEndpoints = {
     getBrands: '/brands',
     getRecommended: '/products/recommended',
     preferences: '/preferences',
+    newsletter: '/newsletter',
+    adminSubscribers: '/admin/subscribers',
+    adminSubscriber: (id: string) => `/admin/subscribers/${id}`,
 
     // Admin panel
     adminStats: '/admin/stats',

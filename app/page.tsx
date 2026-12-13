@@ -95,6 +95,19 @@ export default function Home() {
     return () => { clearTimeout(first); clearInterval(repeat); };
   }, [preference]);
 
+  // Join The Guild (newsletter)
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+
+  const handleSubscribe = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    apiClient.post(apiEndpoints.newsletter, { email: newsletterEmail })
+      .then(() => {
+        message.success("Welcome to the Guild! We will be in touch.");
+        setNewsletterEmail("");
+      })
+      .catch(() => message.error("Please enter a valid email address"));
+  };
+
   const closeQuiz = () => {
     localStorage.setItem("quizClosedAt", String(Date.now()));
     setShowQuiz(false);
@@ -260,10 +273,16 @@ export default function Home() {
               <span className="newsletter-badge">Join The Guild</span>
               <h3>Receive Private Collection Drops</h3>
               <p>Be the first to access limited artisan releases and private events.</p>
-              <div className="newsletter-form">
-                <input type="email" placeholder="Enter your email address..." />
-                <button type="button">Subscribe</button>
-              </div>
+              <form className="newsletter-form" onSubmit={handleSubscribe}>
+                <input
+                  type="email"
+                  required
+                  placeholder="Enter your email address..."
+                  value={newsletterEmail}
+                  onChange={(e) => setNewsletterEmail(e.target.value)}
+                />
+                <button type="submit">Subscribe</button>
+              </form>
             </div>
           </section>
 

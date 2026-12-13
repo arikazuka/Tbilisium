@@ -11,6 +11,7 @@ import {
     DashboardOutlined,
     GiftOutlined,
     LogoutOutlined,
+    MailOutlined,
     ShoppingOutlined,
     TagsOutlined,
     TeamOutlined,
@@ -25,6 +26,7 @@ const links = [
     { href: "/admin/orders", label: "Orders", icon: <UnorderedListOutlined /> },
     { href: "/admin/users", label: "Users", icon: <TeamOutlined /> },
     { href: "/admin/coupons", label: "Coupons", icon: <GiftOutlined /> },
+    { href: "/admin/subscribers", label: "Subscribers", icon: <MailOutlined /> },
 ];
 
 const themeConfig = {

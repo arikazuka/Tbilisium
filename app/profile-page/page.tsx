@@ -7,6 +7,7 @@ import { message } from "antd";
 import "./profileStyle.css";
 import { apiClient } from "@/apiClient/apilClient"
 import { apiEndpoints } from "@/utils/constants"
+import PreferencesForm from "@/components/preferences/PreferencesForm";
 
 export default function ProfilePage() {
 
@@ -34,6 +35,13 @@ export default function ProfilePage() {
     const [currentPassword, setCurrentPassword] = useState("");
     const [newPassword, setNewPassword] = useState("");
     const [error, setError] = useState("");
+    // Style quiz answers. undefined = still loading, null = never answered
+    const [preference, setPreference] = useState<any>(undefined);
+
+    useEffect(() => {
+        if (!signedIn) return;
+        apiClient.get(apiEndpoints.preferences).then(res => setPreference(res.data || null));
+    }, [signedIn]);
 
     useEffect(() => {
         if (!signedIn) return;
@@ -215,6 +223,17 @@ export default function ProfilePage() {
                             <span className="stat-value">{cart?.length || 0}</span>
                             <span className="stat-label">CART</span>
                         </div>
+                    </div>
+
+                    {/* Taste preferences, used for "Recommended for you" */}
+                    <div className="password-section">
+                        <h2 className="section-title">YOUR TASTE</h2>
+                        <p className="taste-note">
+                            {preference === null
+                                ? "You haven't told us what you like yet, so your recommendations may be less precise."
+                                : "We use this to choose the pieces we recommend to you."}
+                        </p>
+                        <PreferencesForm saved={preference} onSaved={setPreference} buttonText="Save my taste" />
                     </div>
 
                     {/* 4. Change Password Form */}

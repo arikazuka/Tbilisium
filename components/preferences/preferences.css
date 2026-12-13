@@ -1,0 +1,141 @@
+/* ---------- Quiz popup ---------- */
+.pref-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 6, 8, 0.78);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.pref-card {
+    width: 100%;
+    max-width: 520px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: radial-gradient(circle at top right, rgba(197, 160, 89, 0.07) 0%, transparent 70%), #3b2127;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    border-radius: 18px;
+    padding: 32px;
+    color: #f1e6d0;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.pref-badge {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c5a059;
+}
+
+.pref-card h2 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    color: #fff;
+    margin: 6px 0 8px;
+}
+
+.pref-intro {
+    font-size: 14px;
+    color: #a38c7e;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* ---------- Form (popup and profile page) ---------- */
+.pref-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pref-question {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #c5a059;
+    margin-bottom: 10px;
+}
+
+.pref-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pref-chip {
+    background: rgba(33, 18, 22, 0.8);
+    color: #cdbca8;
+    border: 1px solid rgba(197, 160, 89, 0.25);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pref-chip:hover {
+    border-color: #c5a059;
+    color: #fff;
+}
+
+.pref-chip.selected {
+    background: #c5a059;
+    border-color: #c5a059;
+    color: #140c0f;
+}
+
+.pref-save {
+    height: 44px;
+    background: linear-gradient(135deg, #d4af66 0%, #c5a059 100%);
+    color: #140c0f;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.pref-save:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pref-later {
+    background: none;
+    border: none;
+    color: #a38c7e;
+    font-size: 13px;
+    cursor: pointer;
+    margin-top: 12px;
+    width: 100%;
+    text-align: center;
+}
+
+.pref-later:hover {
+    color: #e8b96a;
+}
+
+.pref-warning {
+    font-size: 12px;
+    color: #a38c7e;
+    text-align: center;
+    margin-top: 8px;
+}
+
+.pref-error {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 8px;
+}

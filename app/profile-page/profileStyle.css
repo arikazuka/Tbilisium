@@ -251,3 +251,10 @@
     color: #c5a059;
     margin-bottom: 16px;
 }
+
+.taste-note {
+    font-size: 0.85rem;
+    color: #a38c7e;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}

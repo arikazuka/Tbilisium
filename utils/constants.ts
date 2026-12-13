@@ -21,6 +21,9 @@ export const apiEndpoints = {
     removeCoupon: '/cart/coupon',
     getCoupons: '/coupons',
     getCategories: '/categories',
+    getBrands: '/brands',
+    getRecommended: '/products/recommended',
+    preferences: '/preferences',
 
     // Admin panel
     adminStats: '/admin/stats',

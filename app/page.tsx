@@ -9,6 +9,11 @@ import AuthModal from "../components/auth-modal/AuthModal";
 import { apiClient } from "@/apiClient/apilClient";
 import { apiEndpoints, BASE_URL, statusCodeRegex } from "@/utils/constants";
 import { message } from 'antd';
+import CatalogToolbar from "@/components/catalog-toolbar/CatalogToolbar";
+import PreferencesPoll from "@/components/preferences/PreferencesPoll";
+
+// If the customer closes the quiz, ask again after this long
+const QUIZ_REPEAT_MS = 10 * 60 * 1000;
 
 export default function Home() {
   const addToCartSuccess = () => {
@@ -32,8 +37,11 @@ export default function Home() {
   const [productsList, setProductsList] = useState<any>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("login");
-  // New state for category selection pill buttons
-  const [activeCategory, setActiveCategory] = useState("All");
+  // What the toolbar asked for: the selected tab and the API parameters
+  const [catalogQuery, setCatalogQuery] = useState<any>(null);
+  // Quiz answers. undefined = still loading, null = never answered
+  const [preference, setPreference] = useState<any>(undefined);
+  const [showQuiz, setShowQuiz] = useState(false);
 
   const addToCart = (productId: number, quantity: number = 1) => {
     apiClient.post(apiEndpoints.addToCart, { productId: productId, quantity: quantity }).then(() => {
@@ -57,23 +65,46 @@ export default function Home() {
     })
   }
 
-  const [categories, setCategories] = useState<any[]>([]);
-  const allProducts = productsList.items || productsList || [];
-  const visibleProducts = activeCategory === "All"
-    ? allProducts
-    : allProducts.filter((product: any) => product.category?.name === activeCategory);
+  const visibleProducts = productsList.items || [];
+  const isRecommendedTab = catalogQuery?.tab === "recommended";
 
+  // Load the products whenever the tab, search, sort or filters change
   useEffect(() => {
-    apiClient.get(apiEndpoints.getCategories).then(res => setCategories(res.data));
-  }, [])
+    if (!catalogQuery) return;
+    const request = isRecommendedTab
+      ? apiClient.get(apiEndpoints.getRecommended)
+      : apiClient.get(apiEndpoints.getProducts, { params: catalogQuery.params });
+    request.then(res => setProductsList(res.data)).catch(err => console.log(err));
+  }, [catalogQuery]);
 
+  // Has the customer answered the style quiz?
   useEffect(() => {
-    const productResponse = apiClient.get(apiEndpoints.getProducts);
-    productResponse.then(data => {
-      console.log(data.data, "products list")
-      setProductsList(data.data)
-    }).catch(err => console.log(err))
-  }, [])
+    if (!signedIn) return;
+    apiClient.get(apiEndpoints.preferences).then(res => setPreference(res.data || null));
+  }, [signedIn]);
+
+  // Show the quiz on the first visit, and again after a while if it was closed without answering
+  useEffect(() => {
+    if (preference !== null) return;
+    const askIfDue = () => {
+      const closedAt = Number(localStorage.getItem("quizClosedAt") || 0);
+      if (Date.now() - closedAt > QUIZ_REPEAT_MS) setShowQuiz(true);
+    };
+    const first = setTimeout(askIfDue, 2000);
+    const repeat = setInterval(askIfDue, 60 * 1000);
+    return () => { clearTimeout(first); clearInterval(repeat); };
+  }, [preference]);
+
+  const closeQuiz = () => {
+    localStorage.setItem("quizClosedAt", String(Date.now()));
+    setShowQuiz(false);
+  };
+
+  const handleQuizSaved = (saved: any) => {
+    setPreference(saved);
+    setShowQuiz(false);
+    setCatalogQuery({ ...catalogQuery }); // reload so the recommendations use the new answers
+  };
 
   useEffect(() => {
     const token = localStorage.getItem("token")
@@ -106,6 +137,8 @@ export default function Home() {
         setUsername={setUsername}
       />}
 
+      {signedIn && showQuiz && <PreferencesPoll onClose={closeQuiz} onSaved={handleQuizSaved} />}
+
       {/* Product List Grid */}
       {signedIn ? (
         /* ================= LOGGED IN: PRODUCT GRID ================= */
@@ -130,27 +163,29 @@ export default function Home() {
           </section>
 
           {/* ─── NEW: Category Pills & Header Controls ─── */}
-          <section className="catalog-header-section">
-            <div className="catalog-title-group">
-              <h2>Curated Catalog</h2>
-              <span className="catalog-count">{visibleProducts.length} Items Available</span>
+          <CatalogToolbar count={visibleProducts.length} onChange={setCatalogQuery} />
+
+          {isRecommendedTab && (
+            <div className="rec-banner">
+              {productsList.personalized ? (
+                <>
+                  <span>✦ Picked for your taste.</span>
+                  <Link href="/profile-page">Edit your preferences</Link>
+                </>
+              ) : (
+                <>
+                  <span>Recommendations may be less precise until you tell us what you like.</span>
+                  <button type="button" onClick={() => setShowQuiz(true)}>Take the 30-second quiz</button>
+                </>
+              )}
             </div>
-            <div className="category-pills">
-              {["All", ...categories.map((c) => c.name)].map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  className={`category-pill ${activeCategory === cat ? 'active' : ''}`}
-                  onClick={() => setActiveCategory(cat)}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </section>
+          )}
 
           {/* ─── YOUR ORIGINAL PRODUCT GRID MAP (with subtle card tags added) ─── */}
           <div className="productsGrid">
+            {visibleProducts.length === 0 && (
+              <p className="catalog-empty">No pieces match your choices. Try removing a filter.</p>
+            )}
             {visibleProducts.map((product: any) => (
               <div key={product.id} className="productCard">
 

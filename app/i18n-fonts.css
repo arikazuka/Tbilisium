@@ -1,4 +1,5 @@
-/* Georgian mode: Georgian letters need their own font, and capital-letter styling
+/* Georgian mode: Georgian letters need their own font (only Georgian letters use it, Latin text keeps
+   its own font so nothing changes size), and capital-letter styling
    (text-transform) would turn Georgian into its rarely used capital form. */
 html[lang="ka"] body,
 html[lang="ka"] button,
@@ -8,16 +9,10 @@ html[lang="ka"] textarea {
     font-family: var(--font-noto-georgian), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-html[lang="ka"] h1,
-html[lang="ka"] h2,
-html[lang="ka"] h3 {
-    font-family: var(--font-noto-serif-georgian), Georgia, serif;
-}
-
 /* The admin panel stays in English, so it keeps its capital-letter styling.
-   The Latin brand name (.brand-title) keeps it too. */
-html[lang="ka"] body:not(:has(.admin-shell)):not(:has(.admin-center)) *:not(.brand-title),
-html[lang="ka"] body:not(:has(.admin-shell)):not(:has(.admin-center)) *:not(.brand-title)::before,
-html[lang="ka"] body:not(:has(.admin-shell)):not(:has(.admin-center)) *:not(.brand-title)::after {
+   The Latin brand name (.brand-title) and the user name keep it too, so the header does not change width. */
+html[lang="ka"] body:not(:has(.admin-shell)):not(:has(.admin-center)) *:not(.brand-title):not(.welcome-label),
+html[lang="ka"] body:not(:has(.admin-shell)):not(:has(.admin-center)) *:not(.brand-title):not(.welcome-label)::before,
+html[lang="ka"] body:not(:has(.admin-shell)):not(:has(.admin-center)) *:not(.brand-title):not(.welcome-label)::after {
     text-transform: none !important;
 }

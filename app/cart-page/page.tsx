@@ -10,7 +10,7 @@ import { message } from 'antd';
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export default function CartPage() {
-    const { t } = useLanguage();
+    const { t, fp, tx } = useLanguage();
     const [cart, setCart] = useState<any>(null);
     const [loading, setLoading] = useState(true);
     const [couponInput, setCouponInput] = useState("");
@@ -187,9 +187,9 @@ export default function CartPage() {
                                             </div>
 
                                             <div className="cart-item-info">
-                                                <h3>{product.title || "Product Title"}</h3>
+                                                <h3>{tx(product.title, product.titleKa) || "Product Title"}</h3>
                                                 <p className="item-unit-price">
-                                                    ${product.discountedPrice || product.price || "0.00"}
+                                                    {fp(product.discountedPrice || product.price || 0)}
                                                 </p>
                                             </div>
 
@@ -211,7 +211,7 @@ export default function CartPage() {
                                             </div>
 
                                             <div className="cart-item-total">
-                                                ${((product.discountedPrice || product.price || 0) * quantity).toFixed(2)}
+                                                {fp((product.discountedPrice || product.price || 0) * quantity, true)}
                                             </div>
 
                                             <button
@@ -259,31 +259,31 @@ export default function CartPage() {
                             <h2>{t("cart.summary")}</h2>
                             <div className="summary-row">
                                 <span>{t("cart.subtotal")}</span>
-                                <span>${Number(subtotal).toFixed(2)}</span>
+                                <span>{fp(subtotal, true)}</span>
                             </div>
 
                             {discount > 0 && (
                                 <div className="summary-row discount-row">
                                     <span>{t("cart.discount")}</span>
-                                    <span>-${Number(discount).toFixed(2)}</span>
+                                    <span>-{fp(discount, true)}</span>
                                 </div>
                             )}
 
                             <div className="summary-row">
                                 <span>{t("cart.shipping")}</span>
-                                <span>{shipping === 0 ? t("cart.free") : `$${Number(shipping).toFixed(2)}`}</span>
+                                <span>{shipping === 0 ? t("cart.free") : fp(shipping, true)}</span>
                             </div>
 
                             <div className="summary-row">
                                 <span>{t("cart.tax")}</span>
-                                <span>${Number(tax).toFixed(2)}</span>
+                                <span>{fp(tax, true)}</span>
                             </div>
 
                             <div className="summary-divider" />
 
                             <div className="summary-row total-row">
                                 <span>{t("cart.total")}</span>
-                                <span>${Number(total).toFixed(2)}</span>
+                                <span>{fp(total, true)}</span>
                             </div>
 
                             <button type="button" className="checkout-btn">

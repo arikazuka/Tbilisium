@@ -48,7 +48,7 @@
     "registerSuccess": "Registration successful! You can now shop the collection"
   },
   "home": {
-    "promoBar": "✨ Complimentary Express Shipping on Orders Over $150 | Handcrafted in Tbilisi",
+    "promoBar": "✨ Complimentary Express Shipping on Orders Over {amount} | Handcrafted in Tbilisi",
     "heroTag": "Exclusive Collection",
     "heroTitle": "Authentic Georgian Craftsmanship",
     "heroText": "Explore centuries-old artisan traditions curated for contemporary living.",
@@ -106,7 +106,7 @@
       "top": "Top Rated",
       "sale": "On Sale",
       "last": "Last Pieces",
-      "under300": "Under $300"
+      "under300": "Under {amount}"
     },
     "filters": "Filters",
     "searchPlaceholder": "Search the collection...",
@@ -125,10 +125,9 @@
     },
     "prices": {
       "any": "Any price",
-      "under300": "Under $300",
-      "from300": "$300 – $800",
-      "from800": "$800 – $2,000",
-      "from2000": "$2,000 and up"
+      "under": "Under {max}",
+      "range": "{min} – {max}",
+      "from": "{min} and up"
     },
     "ratings": {
       "any": "Any rating",
@@ -148,10 +147,6 @@
     "both": "Both",
     "love": "What do you love? (pick any)",
     "budget": "Your budget per piece",
-    "budgetUnder300": "Under $300",
-    "budget300": "$300 – $800",
-    "budget800": "$800 – $2,000",
-    "budget2000": "$2,000 and up",
     "budgetAny": "No limit",
     "save": "Save my taste",
     "showRecommendations": "Show my recommendations",
@@ -159,13 +154,41 @@
     "warning": "Without your answers, recommendations may be less precise.",
     "chooseAudience": "Please choose who you shop for",
     "chooseCategory": "Pick at least one category you like",
-    "thanks": "Thank you, your recommendations are updated"
+    "thanks": "Thank you, your recommendations are updated",
+    "budgetUnder": "Under {max}",
+    "budgetRange": "{min} – {max}",
+    "budgetFrom": "{min} and up"
   },
   "item": {
     "loading": "Loading product details...",
     "quantity": "Quantity",
     "wishlistTitle": "Add to Wishlist",
-    "shop": "SHOP"
+    "shop": "SHOP",
+    "byAtelier": "By {brand}",
+    "oneLeft": "One of a kind: only 1 piece",
+    "limited": "Limited: only {count} left",
+    "soldOut": "Sold out",
+    "shipsMadeToOrder": "Made to order, ships in 3 to 4 weeks",
+    "shipsInStock": "Ships in 5 to 7 working days",
+    "story": "The story of this piece",
+    "details": "Details and materials",
+    "reviews": "Customer reviews",
+    "reviewCount": "{count} reviews",
+    "noReviews": "No reviews yet",
+    "badges": {
+      "handmadeTitle": "Handmade in Tbilisi",
+      "handmadeText": "Made by master artisans, one piece at a time",
+      "authenticTitle": "Certificate of authenticity",
+      "authenticText": "Every piece is numbered and signed by its maker",
+      "repairTitle": "Lifetime repair",
+      "repairText": "Our atelier repairs it whenever it is needed",
+      "deliveryTitle": "Insured express delivery",
+      "deliveryText": "Free on orders over {amount}",
+      "returnsTitle": "14-day returns",
+      "returnsText": "Unworn pieces with their original tags",
+      "finalSaleTitle": "Made to your measurements",
+      "finalSaleText": "Custom pieces are final sale"
+    }
   },
   "cart": {
     "title": "Shopping Cart",

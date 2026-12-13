@@ -14,10 +14,10 @@ const audiences = [
 ];
 
 const budgets = [
-    { label: "quiz.budgetUnder300", min: 0, max: 300 },
-    { label: "quiz.budget300", min: 300, max: 800 },
-    { label: "quiz.budget800", min: 800, max: 2000 },
-    { label: "quiz.budget2000", min: 2000, max: null },
+    { label: "quiz.budgetUnder", min: 0, max: 300 },
+    { label: "quiz.budgetRange", min: 300, max: 800 },
+    { label: "quiz.budgetRange", min: 800, max: 2000 },
+    { label: "quiz.budgetFrom", min: 2000, max: null },
     { label: "quiz.budgetAny", min: null, max: null },
 ];
 
@@ -28,7 +28,7 @@ type Props = {
 };
 
 export default function PreferencesForm({ saved, onSaved, buttonText }: Props) {
-    const { t, tc } = useLanguage();
+    const { t, tc, fp } = useLanguage();
     const [categories, setCategories] = useState<any[]>([]);
     const [audience, setAudience] = useState("");
     const [picked, setPicked] = useState<string[]>([]);
@@ -102,7 +102,7 @@ export default function PreferencesForm({ saved, onSaved, buttonText }: Props) {
                 <div className="pref-options">
                     {budgets.map((b, index) => (
                         <button key={b.label} type="button" className={chip(budget === index)} onClick={() => setBudget(index)}>
-                            {t(b.label)}
+                            {t(b.label, { min: fp(b.min), max: fp(b.max) })}
                         </button>
                     ))}
                 </div>

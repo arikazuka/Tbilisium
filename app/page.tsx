@@ -17,7 +17,7 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 const QUIZ_REPEAT_MS = 10 * 60 * 1000;
 
 export default function Home() {
-  const { t, tc } = useLanguage();
+  const { t, tc, fp, tx } = useLanguage();
   const addToCartSuccess = () => {
     message.success(t("toast.cartAdded"));
   };
@@ -132,7 +132,7 @@ export default function Home() {
     <div className="main-wrapper">
       {/* ─── NEW: Top Announcement Banner ─── */}
       <div className="promo-announcement-bar">
-        <span>{t("home.promoBar")}</span>
+        <span>{t("home.promoBar", { amount: fp(150) })}</span>
       </div>
 
       <Header
@@ -221,7 +221,7 @@ export default function Home() {
                   onClick={() => setSelectedProductId(product.id)}
                 >
                   <div className="product-image-container">
-                    <img src={product.thumbnail} alt={product.title} width={1000} height={1000} loading="lazy" decoding="async" />
+                    <img src={product.thumbnail} alt={tx(product.title, product.titleKa)} width={1000} height={1000} loading="lazy" decoding="async" />
                   </div>
 
                   <div className="product-details">
@@ -230,7 +230,7 @@ export default function Home() {
                       {tc(product.category)}
                     </span>
 
-                    <h3>{product.title}</h3>
+                    <h3>{tx(product.title, product.titleKa)}</h3>
 
                     {/* NEW: Star Rating display */}
                     <div className="product-rating-row">
@@ -241,9 +241,9 @@ export default function Home() {
                 </Link>
 
                 <p className="price">
-                  ${product.discountedPrice}
+                  {fp(product.discountedPrice)}
                   {product.discountPercentage > 0 && (
-                    <s>${product.price}</s>
+                    <s>{fp(product.price)}</s>
                   )}
                 </p>
 

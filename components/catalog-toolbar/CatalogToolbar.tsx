@@ -25,10 +25,10 @@ const sorts = [
 
 const prices = [
     { label: "catalog.prices.any", min: null, max: null },
-    { label: "catalog.prices.under300", min: null, max: 300 },
-    { label: "catalog.prices.from300", min: 300, max: 800 },
-    { label: "catalog.prices.from800", min: 800, max: 2000 },
-    { label: "catalog.prices.from2000", min: 2000, max: null },
+    { label: "catalog.prices.under", min: null, max: 300 },
+    { label: "catalog.prices.range", min: 300, max: 800 },
+    { label: "catalog.prices.range", min: 800, max: 2000 },
+    { label: "catalog.prices.from", min: 2000, max: null },
 ];
 
 const ratings = [
@@ -45,7 +45,7 @@ type Props = {
 };
 
 export default function CatalogToolbar({ count, onChange }: Props) {
-    const { t, tc } = useLanguage();
+    const { t, tc, fp } = useLanguage();
     const [tab, setTab] = useState("all");
     const [searchText, setSearchText] = useState("");
     const [search, setSearch] = useState("");
@@ -130,7 +130,7 @@ export default function CatalogToolbar({ count, onChange }: Props) {
             <div className="catalog-tabs">
                 {tabs.map(item => (
                     <button key={item.key} type="button" className={pill(tab === item.key)} onClick={() => setTab(item.key)}>
-                        {t(item.label)}
+                        {t(item.label, { amount: fp(300) })}
                     </button>
                 ))}
                 <span className="tabs-spacer" />
@@ -170,7 +170,7 @@ export default function CatalogToolbar({ count, onChange }: Props) {
                         <div className="filter-options">
                             {prices.map((p, index) => (
                                 <button key={p.label} type="button" className={pill(filters.price === index)} onClick={() => setFilters({ ...filters, price: index })}>
-                                    {t(p.label)}
+                                    {t(p.label, { min: fp(p.min), max: fp(p.max) })}
                                 </button>
                             ))}
                         </div>

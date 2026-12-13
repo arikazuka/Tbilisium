@@ -879,3 +879,14 @@ body {
     height: 34px;
     white-space: nowrap;
 }
+
+/* ==========================================================================
+   Same page size in English and Georgian (Georgian text wraps onto more lines)
+   ========================================================================== */
+.promo-announcement-bar { min-height: 34px; }
+.hero-promo-banner { min-height: 381px; }
+.value-props-bar { min-height: 97px; }
+.catalog-header-section { min-height: 77px; }
+
+.productCard .product-rating-row { height: 18px; }
+.newsletter-card { min-height: 270px; }

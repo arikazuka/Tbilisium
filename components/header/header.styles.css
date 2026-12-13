@@ -205,3 +205,10 @@
     border-radius: 50%;
     object-fit: cover;
 }
+
+/* Same header width in both languages */
+.btn-sign-in,
+.btn-sign-up {
+    min-width: 96px;
+    text-align: center;
+}

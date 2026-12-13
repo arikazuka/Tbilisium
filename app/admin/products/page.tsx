@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Button, Form, Input, InputNumber, message, Modal, Popconfirm, Select, Space, Table, Tag } from "antd";
+import { MinusCircleOutlined, PlusOutlined } from "@ant-design/icons";
 import { apiClient } from "@/apiClient/apilClient";
 import { apiEndpoints } from "@/utils/constants";
 import ImageInput from "../ImageInput";
@@ -43,7 +44,9 @@ export default function ProductsPage() {
 
     const handleSave = async (values: any) => {
         try {
-            const body = { ...values, images: [values.thumbnail] };
+            // Keep only the facts that have a label and a value
+            const specs = (values.specs || []).filter((spec: any) => spec?.label && spec?.value);
+            const body = { ...values, specs, images: [values.thumbnail] };
             if (editing.id) await apiClient.patch(apiEndpoints.adminProduct(editing.id), body);
             else await apiClient.post(apiEndpoints.adminProducts, body);
             message.success("Saved");
@@ -135,13 +138,15 @@ export default function ProductsPage() {
                 onCancel={() => setEditing(null)}
                 onOk={() => form.submit()}
                 okText="Save"
-                width={640}
+                width={760}
                 destroyOnHidden
                 forceRender
             >
-                <Form form={form} layout="vertical" onFinish={handleSave} initialValues={{ discountPercentage: 0, stock: 1, tags: [] }}>
+                <Form form={form} layout="vertical" onFinish={handleSave} initialValues={{ discountPercentage: 0, stock: 1, tags: [], specs: [] }}>
                     <Form.Item name="title" label="Title" rules={[{ required: true }]}><Input /></Form.Item>
+                    <Form.Item name="titleKa" label="Title in Georgian"><Input /></Form.Item>
                     <Form.Item name="description" label="Description" rules={[{ required: true }]}><Input.TextArea rows={4} /></Form.Item>
+                    <Form.Item name="descriptionKa" label="Description in Georgian"><Input.TextArea rows={4} /></Form.Item>
                     <Space size="middle" wrap>
                         <Form.Item name="categoryId" label="Category" rules={[{ required: true }]}>
                             <Select style={{ width: 200 }} options={categories.map(c => ({ value: c.id, label: c.name }))} />
@@ -155,6 +160,27 @@ export default function ProductsPage() {
                     </Space>
                     <Form.Item name="tags" label="Tags"><Select mode="tags" tokenSeparators={[","]} /></Form.Item>
                     <Form.Item name="thumbnail" label="Image" rules={[{ required: true }]}><ImageInput /></Form.Item>
+
+                    <Form.Item name="story" label="The story of this piece (history, heritage)"><Input.TextArea rows={3} /></Form.Item>
+                    <Form.Item name="storyKa" label="The story in Georgian"><Input.TextArea rows={3} /></Form.Item>
+
+                    <div style={{ marginBottom: 8 }}>Facts shown on the product page (leather type, gold weight, size, care...)</div>
+                    <Form.List name="specs">
+                        {(fields, { add, remove }) => (
+                            <>
+                                {fields.map(({ key, name }) => (
+                                    <Space key={key} align="start" wrap style={{ marginBottom: 8 }}>
+                                        <Form.Item name={[name, "label"]} noStyle><Input placeholder="Label (EN)" style={{ width: 110 }} /></Form.Item>
+                                        <Form.Item name={[name, "labelKa"]} noStyle><Input placeholder="Label (GE)" style={{ width: 110 }} /></Form.Item>
+                                        <Form.Item name={[name, "value"]} noStyle><Input placeholder="Value (EN)" style={{ width: 215 }} /></Form.Item>
+                                        <Form.Item name={[name, "valueKa"]} noStyle><Input placeholder="Value (GE)" style={{ width: 215 }} /></Form.Item>
+                                        <MinusCircleOutlined onClick={() => remove(name)} style={{ marginTop: 9 }} />
+                                    </Space>
+                                ))}
+                                <Button type="dashed" onClick={() => add()} icon={<PlusOutlined />}>Add a fact</Button>
+                            </>
+                        )}
+                    </Form.List>
                 </Form>
             </Modal>
         </>

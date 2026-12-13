@@ -11,7 +11,7 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 
 const WishlistPage = () => {
-    const { t, tc } = useLanguage();
+    const { t, tc, fp, tx } = useLanguage();
     const [signedIn, setSignedIn] = useState(false);
     const [username, setUsername] = useState("");
 
@@ -137,9 +137,9 @@ const WishlistPage = () => {
 
                                     <div className="wishlist-info">
                                         <span className="wishlist-category">{categoryText}</span>
-                                        <h3 className="wishlist-title">{product.title || "Untitled Product"}</h3>
+                                        <h3 className="wishlist-title">{tx(product.title, product.titleKa) || "Untitled Product"}</h3>
                                         <span className="wishlist-price">
-                                            ${product.discountedPrice || product.price || "0.00"}
+                                            {fp(product.discountedPrice || product.price || 0)}
                                         </span>
                                     </div>
 

@@ -26,9 +26,9 @@ const UkFlag = () => (
     </svg>
 );
 
-const languages: { code: Lang; name: string; flag: React.ReactNode }[] = [
-    { code: "ka", name: "ქართული", flag: <GeorgiaFlag /> },
-    { code: "en", name: "English", flag: <UkFlag /> },
+const languages: { code: Lang; label: string; name: string; flag: React.ReactNode }[] = [
+    { code: "ka", label: "GE", name: "ქართული", flag: <GeorgiaFlag /> },
+    { code: "en", label: "EN", name: "English", flag: <UkFlag /> },
 ];
 
 export default function LanguageSwitcher() {
@@ -45,7 +45,7 @@ export default function LanguageSwitcher() {
         <Dropdown menu={{ items, selectedKeys: [lang] }} placement="bottomRight" trigger={["click"]} overlayClassName="tbilisium-dropdown">
             <button type="button" className="lang-btn" aria-label="Language">
                 {current.flag}
-                <span>{current.code.toUpperCase()}</span>
+                <span>{current.label}</span>
                 <DownOutlined style={{ fontSize: "8px", opacity: 0.6 }} />
             </button>
         </Dropdown>

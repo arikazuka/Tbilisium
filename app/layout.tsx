@@ -2,6 +2,7 @@
 import PageLoader from "@/components/pageLoader/PageLoader";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Georgian, Noto_Serif_Georgian } from "next/font/google";
+import { cookies } from "next/headers";
 import { LanguageProvider } from "@/components/i18n/LanguageProvider";
 import "./i18n-fonts.css";
 
@@ -31,18 +32,21 @@ export const metadata: Metadata = {
   description: "Tbilisium is a platform for finding and sharing information about places in Tbilisi",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Georgian unless the visitor picked English
+  const lang = (await cookies()).get("lang")?.value === "en" ? "en" : "ka";
+
   return (
     <html
-      lang="ka"
+      lang={lang}
       className={`${geistSans.variable} ${geistMono.variable} ${notoGeorgian.variable} ${notoSerifGeorgian.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider initialLang={lang}>{children}</LanguageProvider>
       </body>
     </html>
   );

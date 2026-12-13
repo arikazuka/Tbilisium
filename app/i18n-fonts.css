@@ -1,0 +1,23 @@
+/* Georgian mode: Georgian letters need their own font, and capital-letter styling
+   (text-transform) would turn Georgian into its rarely used capital form. */
+html[lang="ka"] body,
+html[lang="ka"] button,
+html[lang="ka"] input,
+html[lang="ka"] select,
+html[lang="ka"] textarea {
+    font-family: var(--font-noto-georgian), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html[lang="ka"] h1,
+html[lang="ka"] h2,
+html[lang="ka"] h3 {
+    font-family: var(--font-noto-serif-georgian), Georgia, serif;
+}
+
+/* The admin panel stays in English, so it keeps its capital-letter styling.
+   The Latin brand name (.brand-title) keeps it too. */
+html[lang="ka"] body:not(:has(.admin-shell)):not(:has(.admin-center)) *:not(.brand-title),
+html[lang="ka"] body:not(:has(.admin-shell)):not(:has(.admin-center)) *:not(.brand-title)::before,
+html[lang="ka"] body:not(:has(.admin-shell)):not(:has(.admin-center)) *:not(.brand-title)::after {
+    text-transform: none !important;
+}

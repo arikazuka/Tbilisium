@@ -1,0 +1,223 @@
+{
+  "common": {
+    "addToCart": "Add to Cart",
+    "addToWishlist": "Add to wishlist",
+    "watchItem": "Watch Item",
+    "addToCartShort": "Add to Cart",
+    "addToWishlistShort": "Add to wishlist"
+  },
+  "toast": {
+    "cartAdded": "Added to cart!",
+    "cartError": "Error adding to cart!",
+    "wishlistAdded": "Added to wishlist!",
+    "wishlistError": "Error adding to wishlist!"
+  },
+  "categories": {
+    "traditional-wear": "Traditional Wear",
+    "womens-couture": "Women's Couture",
+    "mens-tailoring": "Men's Tailoring",
+    "footwear": "Footwear",
+    "jewelry": "Jewelry",
+    "accessories": "Accessories"
+  },
+  "header": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "myProfile": "My Profile",
+    "wishlist": "Saved Wishlist",
+    "cart": "Shopping Cart",
+    "logout": "Logout"
+  },
+  "auth": {
+    "welcomeBack": "Welcome Back",
+    "createAccount": "Create an Account",
+    "tabLogin": "Login",
+    "tabRegister": "Register",
+    "email": "Email",
+    "username": "Username",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "emailPlaceholder": "Enter your email",
+    "usernamePlaceholder": "Choose a username",
+    "createPasswordPlaceholder": "Create a password",
+    "confirmPlaceholder": "Confirm Password",
+    "loginButton": "Login",
+    "registerButton": "Register",
+    "mismatch": "Passwords do not match",
+    "loginSuccess": "Login successful! You can now shop the collection",
+    "registerSuccess": "Registration successful! You can now shop the collection"
+  },
+  "home": {
+    "promoBar": "✨ Complimentary Express Shipping on Orders Over $150 | Handcrafted in Tbilisi",
+    "heroTag": "Exclusive Collection",
+    "heroTitle": "Authentic Georgian Craftsmanship",
+    "heroText": "Explore centuries-old artisan traditions curated for contemporary living.",
+    "heroButton": "Explore Highlights",
+    "valueProps": {
+      "shippingTitle": "Express Worldwide",
+      "shippingText": "Fully insured delivery",
+      "authenticTitle": "100% Authentic",
+      "authenticText": "Handcrafted by Georgian masters",
+      "secureTitle": "Secure Payments",
+      "secureText": "Encrypted checkout",
+      "packagingTitle": "Signature Packaging",
+      "packagingText": "Ready for luxury gifting"
+    },
+    "recommended": {
+      "personalized": "✦ Picked for your taste.",
+      "edit": "Edit your preferences",
+      "notPersonalized": "Recommendations may be less precise until you tell us what you like.",
+      "takeQuiz": "Take the 30-second quiz"
+    },
+    "empty": "No pieces match your choices. Try removing a filter.",
+    "inStock": "{count} In Stock",
+    "newsletter": {
+      "badge": "Join The Guild",
+      "title": "Receive Private Collection Drops",
+      "text": "Be the first to access limited artisan releases and private events.",
+      "placeholder": "Enter your email address...",
+      "button": "Subscribe",
+      "success": "Welcome to the Guild! We will be in touch.",
+      "error": "Please enter a valid email address"
+    },
+    "story": {
+      "badge": "Discover Tbilisium",
+      "title": "Where Ancient Crafts Meet Modern Luxury",
+      "description": "Inspired by the cobblestone streets, vibrant balcony architectures, and centuries-old artisan traditions of Tbilisi, Georgia. We curate unique pieces that celebrate authentic heritage and timeless design.",
+      "statCrafts": "Authentic Crafts",
+      "statArtisans": "Master Artisans",
+      "statCollectors": "Happy Collectors",
+      "feature1Title": "Handcrafted Elegance",
+      "feature1Text": "Every piece is selected for its distinct artistic character and Georgian roots.",
+      "feature2Title": "Tbilisi Heritage",
+      "feature2Text": "Connecting historic craftsmanship with a modern aesthetic experience.",
+      "feature3Title": "Exclusive Access",
+      "feature3Text": "Sign in to unlock full catalog pricing, personalized wishlists, and express checkout.",
+      "signInCta": "Sign In to Shop Collection",
+      "createAccountCta": "Create an Account"
+    }
+  },
+  "catalog": {
+    "title": "Curated Catalog",
+    "count": "{count} Items Available",
+    "tabs": {
+      "all": "All",
+      "recommended": "✦ Recommended for you",
+      "top": "Top Rated",
+      "sale": "On Sale",
+      "last": "Last Pieces",
+      "under300": "Under $300"
+    },
+    "filters": "Filters",
+    "searchPlaceholder": "Search the collection...",
+    "sorts": {
+      "featured": "Featured",
+      "priceAsc": "Price: low to high",
+      "priceDesc": "Price: high to low",
+      "rating": "Top rated"
+    },
+    "groups": {
+      "category": "Category",
+      "atelier": "Atelier",
+      "price": "Price",
+      "rating": "Rating",
+      "availability": "Availability"
+    },
+    "prices": {
+      "any": "Any price",
+      "under300": "Under $300",
+      "from300": "$300 – $800",
+      "from800": "$800 – $2,000",
+      "from2000": "$2,000 and up"
+    },
+    "ratings": {
+      "any": "Any rating",
+      "r4": "4★ & up",
+      "r45": "4.5★ & up"
+    },
+    "inStockOnly": "In stock only",
+    "reset": "Reset filters"
+  },
+  "quiz": {
+    "badge": "Personal selection",
+    "title": "Let us choose for you",
+    "intro": "Three quick questions and we will show you the pieces that suit your taste.",
+    "who": "Who do you shop for?",
+    "women": "Women's pieces",
+    "men": "Men's pieces",
+    "both": "Both",
+    "love": "What do you love? (pick any)",
+    "budget": "Your budget per piece",
+    "budgetUnder300": "Under $300",
+    "budget300": "$300 – $800",
+    "budget800": "$800 – $2,000",
+    "budget2000": "$2,000 and up",
+    "budgetAny": "No limit",
+    "save": "Save my taste",
+    "showRecommendations": "Show my recommendations",
+    "later": "Maybe later",
+    "warning": "Without your answers, recommendations may be less precise.",
+    "chooseAudience": "Please choose who you shop for",
+    "chooseCategory": "Pick at least one category you like",
+    "thanks": "Thank you, your recommendations are updated"
+  },
+  "item": {
+    "loading": "Loading product details...",
+    "quantity": "Quantity",
+    "wishlistTitle": "Add to Wishlist",
+    "shop": "SHOP"
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Empty Cart",
+    "loading": "Loading your cart...",
+    "emptyMessage": "Your shopping cart is empty.",
+    "itemRemoved": "Item removed from cart",
+    "cleared": "Cart cleared",
+    "clearFailed": "Failed to clear cart",
+    "removeFailed": "Failed to remove item",
+    "quantityFailed": "Could not update quantity",
+    "couponApplied": "Coupon applied successfully!",
+    "couponInvalid": "Invalid or expired coupon code",
+    "couponRemoved": "Coupon removed",
+    "couponRemoveFailed": "Failed to remove coupon",
+    "couponPlaceholder": "Enter coupon code (e.g. WELCOME10)",
+    "apply": "Apply Code",
+    "applying": "Applying...",
+    "appliedCoupon": "Applied Coupon:",
+    "remove": "Remove",
+    "removeItemTitle": "Remove item",
+    "summary": "Order Summary",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "shipping": "Shipping",
+    "free": "FREE",
+    "tax": "Tax (8%)",
+    "total": "Total",
+    "checkout": "Proceed to Checkout"
+  },
+  "wishlist": {
+    "title": "My Wishlist",
+    "saved": "{count} Saved Items",
+    "loading": "Loading your wishlist...",
+    "empty": "Your wishlist is currently empty.",
+    "removeTitle": "Remove from wishlist"
+  },
+  "profile": {
+    "changeAvatar": "Change",
+    "name": "NAME",
+    "namePlaceholder": "John Doe",
+    "phone": "PHONE",
+    "save": "Save",
+    "wishlist": "WISHLIST",
+    "cart": "CART",
+    "tasteTitle": "YOUR TASTE",
+    "tasteEmpty": "You haven't told us what you like yet, so your recommendations may be less precise.",
+    "tasteSaved": "We use this to choose the pieces we recommend to you.",
+    "passwordTitle": "CHANGE PASSWORD",
+    "currentPassword": "CURRENT PASSWORD",
+    "newPassword": "NEW PASSWORD",
+    "updatePassword": "Update Password",
+    "passwordUpdated": "Password updated"
+  }
+}

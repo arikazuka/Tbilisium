@@ -8,9 +8,11 @@ import { useParams } from 'next/navigation';
 import Header from "../../../components/header/Header";
 import AuthModal from "../../../components/auth-modal/AuthModal";
 import { message } from 'antd';
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 
 export default function ItemPage() {
+    const { t, tc, lang } = useLanguage();
     const [product, setProduct] = useState<any>(null);
     const [quantity, setQuantity] = useState<number>(1);
 
@@ -24,20 +26,20 @@ export default function ItemPage() {
     const productId = params.id;
 
     const success = () => {
-        message.success('Added to cart!');
+        message.success(t("toast.cartAdded"));
     };
 
     const error = () => {
-        message.error('Error adding to cart!');
+        message.error(t("toast.cartError"));
     };
 
 
     const successWishlist = () => {
-        message.success('Added to wishlist!');
+        message.success(t("toast.wishlistAdded"));
     };
 
     const errorWishlist = () => {
-        message.error('Error adding to wishlist!');
+        message.error(t("toast.wishlistError"));
     };
 
 
@@ -119,16 +121,14 @@ export default function ItemPage() {
                     />
                 )}
                 <div style={{ padding: '40px', color: '#c5a059', textAlign: 'center' }}>
-                    Loading product details...
+                    {t("item.loading")}
                 </div>
             </div>
         );
     }
 
     // Safely extract category string whether it's an object or a string
-    const categoryText = typeof product.category === 'string'
-        ? product.category
-        : product.category?.name || 'SHOP';
+    const categoryText = tc(product.category) || t("item.shop");
 
     return (
         <div>
@@ -157,7 +157,7 @@ export default function ItemPage() {
             <div className="simple-item-container">
                 {/* Category Breadcrumb */}
                 <div className="breadcrumb">
-                    <span>{categoryText.toUpperCase()}</span>
+                    <span>{lang === "en" ? categoryText.toUpperCase() : categoryText}</span>
                 </div>
 
                 {/* 1. Product Image */}
@@ -189,7 +189,7 @@ export default function ItemPage() {
 
                     {/* Quantity Stepper */}
                     <div className="quantity-block">
-                        <label className="qty-label">Quantity</label>
+                        <label className="qty-label">{t("item.quantity")}</label>
                         <div className="quantity-stepper">
                             <button type="button" className="qty-btn" onClick={handleDecrease}>-</button>
                             <span className="qty-value">{quantity}</span>
@@ -199,9 +199,9 @@ export default function ItemPage() {
                     {/* 3. Static Action Buttons */}
                     <div className="action-buttons-row">
                         <button type="button" className="add-to-cart-btn" onClick={() => addToCart(product.id)}>
-                            Add to Cart
+                            {t("common.addToCart")}
                         </button>
-                        <button type="button" className="wishlist-btn" title="Add to Wishlist" onClick={() => addToWishList(product.id)}>
+                        <button type="button" className="wishlist-btn" title={t("item.wishlistTitle")} onClick={() => addToWishList(product.id)}>
                             ♥
                         </button>
                     </div>

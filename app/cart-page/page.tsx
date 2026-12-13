@@ -7,8 +7,10 @@ import { apiEndpoints } from "@/utils/constants";
 import Header from "@/components/header/Header";
 import AuthModal from "@/components/auth-modal/AuthModal";
 import { message } from 'antd';
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export default function CartPage() {
+    const { t } = useLanguage();
     const [cart, setCart] = useState<any>(null);
     const [loading, setLoading] = useState(true);
     const [couponInput, setCouponInput] = useState("");
@@ -58,7 +60,7 @@ export default function CartPage() {
             })
             .catch((err) => {
                 console.error("Error updating quantity:", err);
-                message.error(err.response?.data?.message || "Could not update quantity");
+                message.error(err.response?.data?.message || t("cart.quantityFailed"));
             });
     };
 
@@ -67,10 +69,10 @@ export default function CartPage() {
         apiClient.delete(apiEndpoints.removeCartItem(itemId))
             .then((res) => {
                 setCart(res.data || res);
-                message.success("Item removed from cart");
+                message.success(t("cart.itemRemoved"));
             })
             .catch(() => {
-                message.error("Failed to remove item");
+                message.error(t("cart.removeFailed"));
             });
     };
 
@@ -79,10 +81,10 @@ export default function CartPage() {
         apiClient.delete(apiEndpoints.clearCart)
             .then((res) => {
                 setCart(res.data || res);
-                message.success("Cart cleared");
+                message.success(t("cart.cleared"));
             })
             .catch(() => {
-                message.error("Failed to clear cart");
+                message.error(t("cart.clearFailed"));
             });
     };
 
@@ -95,11 +97,11 @@ export default function CartPage() {
         apiClient.post(apiEndpoints.applyCoupon, { code: couponInput.trim() })
             .then((res) => {
                 setCart(res.data || res);
-                message.success("Coupon applied successfully!");
+                message.success(t("cart.couponApplied"));
                 setCouponInput("");
             })
             .catch((err) => {
-                const errorMsg = err.response?.data?.message || "Invalid or expired coupon code";
+                const errorMsg = err.response?.data?.message || t("cart.couponInvalid");
                 message.error(errorMsg);
             })
             .finally(() => {
@@ -112,10 +114,10 @@ export default function CartPage() {
         apiClient.delete(apiEndpoints.removeCoupon)
             .then((res) => {
                 setCart(res.data || res);
-                message.success("Coupon removed");
+                message.success(t("cart.couponRemoved"));
             })
             .catch(() => {
-                message.error("Failed to remove coupon");
+                message.error(t("cart.couponRemoveFailed"));
             });
     };
 
@@ -151,18 +153,18 @@ export default function CartPage() {
 
             <div className="cart-container">
                 <div className="cart-header-row">
-                    <h1>Shopping Cart</h1>
+                    <h1>{t("cart.title")}</h1>
                     {cartItems.length > 0 && (
                         <button type="button" className="clear-cart-btn" onClick={handleClearCart}>
-                            Empty Cart
+                            {t("cart.empty")}
                         </button>
                     )}
                 </div>
 
                 {loading ? (
-                    <div className="cart-state-msg">Loading your cart...</div>
+                    <div className="cart-state-msg">{t("cart.loading")}</div>
                 ) : cartItems.length === 0 ? (
-                    <div className="cart-state-msg">Your shopping cart is empty.</div>
+                    <div className="cart-state-msg">{t("cart.emptyMessage")}</div>
                 ) : (
                     <div className="cart-layout">
                         {/* Left Side: Items List & Coupon */}
@@ -216,7 +218,7 @@ export default function CartPage() {
                                                 type="button"
                                                 className="cart-remove-item-btn"
                                                 onClick={() => handleRemoveItem(itemId)}
-                                                title="Remove item"
+                                                title={t("cart.removeItemTitle")}
                                             >
                                                 ✕
                                             </button>
@@ -229,19 +231,19 @@ export default function CartPage() {
                             <div className="cart-coupon-box">
                                 {cart?.coupon ? (
                                     <div className="coupon-applied-badge">
-                                        <span>Applied Coupon: <strong>{cart.coupon.code || cart.coupon}</strong></span>
-                                        <button type="button" onClick={handleRemoveCoupon}>Remove</button>
+                                        <span>{t("cart.appliedCoupon")} <strong>{cart.coupon.code || cart.coupon}</strong></span>
+                                        <button type="button" onClick={handleRemoveCoupon}>{t("cart.remove")}</button>
                                     </div>
                                 ) : (
                                     <form onSubmit={handleApplyCoupon} className="coupon-form">
                                         <input
                                             type="text"
-                                            placeholder="Enter coupon code (e.g. SAVE10)"
+                                            placeholder={t("cart.couponPlaceholder")}
                                             value={couponInput}
                                             onChange={(e) => setCouponInput(e.target.value)}
                                         />
                                         <button type="submit" disabled={applyingCoupon}>
-                                            {applyingCoupon ? "Applying..." : "Apply Code"}
+                                            {applyingCoupon ? t("cart.applying") : t("cart.apply")}
                                         </button>
                                     </form>
                                 )}
@@ -254,38 +256,38 @@ export default function CartPage() {
 
                         {/* Right Side: Totals Summary Panel */}
                         <div className="cart-summary-panel">
-                            <h2>Order Summary</h2>
+                            <h2>{t("cart.summary")}</h2>
                             <div className="summary-row">
-                                <span>Subtotal</span>
+                                <span>{t("cart.subtotal")}</span>
                                 <span>${Number(subtotal).toFixed(2)}</span>
                             </div>
 
                             {discount > 0 && (
                                 <div className="summary-row discount-row">
-                                    <span>Discount</span>
+                                    <span>{t("cart.discount")}</span>
                                     <span>-${Number(discount).toFixed(2)}</span>
                                 </div>
                             )}
 
                             <div className="summary-row">
-                                <span>Shipping</span>
-                                <span>{shipping === 0 ? "FREE" : `$${Number(shipping).toFixed(2)}`}</span>
+                                <span>{t("cart.shipping")}</span>
+                                <span>{shipping === 0 ? t("cart.free") : `$${Number(shipping).toFixed(2)}`}</span>
                             </div>
 
                             <div className="summary-row">
-                                <span>Tax (8%)</span>
+                                <span>{t("cart.tax")}</span>
                                 <span>${Number(tax).toFixed(2)}</span>
                             </div>
 
                             <div className="summary-divider" />
 
                             <div className="summary-row total-row">
-                                <span>Total</span>
+                                <span>{t("cart.total")}</span>
                                 <span>${Number(total).toFixed(2)}</span>
                             </div>
 
                             <button type="button" className="checkout-btn">
-                                Proceed to Checkout
+                                {t("cart.checkout")}
                             </button>
                         </div>
                     </div>

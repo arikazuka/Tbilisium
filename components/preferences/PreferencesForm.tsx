@@ -4,20 +4,21 @@ import { useEffect, useState } from "react";
 import { message } from "antd";
 import { apiClient } from "@/apiClient/apilClient";
 import { apiEndpoints } from "@/utils/constants";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import "./preferences.css";
 
 const audiences = [
-    { value: "women", label: "Women's pieces" },
-    { value: "men", label: "Men's pieces" },
-    { value: "both", label: "Both" },
+    { value: "women", label: "quiz.women" },
+    { value: "men", label: "quiz.men" },
+    { value: "both", label: "quiz.both" },
 ];
 
 const budgets = [
-    { label: "Under $300", min: 0, max: 300 },
-    { label: "$300 – $800", min: 300, max: 800 },
-    { label: "$800 – $2,000", min: 800, max: 2000 },
-    { label: "$2,000 and up", min: 2000, max: null },
-    { label: "No limit", min: null, max: null },
+    { label: "quiz.budgetUnder300", min: 0, max: 300 },
+    { label: "quiz.budget300", min: 300, max: 800 },
+    { label: "quiz.budget800", min: 800, max: 2000 },
+    { label: "quiz.budget2000", min: 2000, max: null },
+    { label: "quiz.budgetAny", min: null, max: null },
 ];
 
 type Props = {
@@ -26,7 +27,8 @@ type Props = {
     buttonText?: string;
 };
 
-export default function PreferencesForm({ saved, onSaved, buttonText = "Save my taste" }: Props) {
+export default function PreferencesForm({ saved, onSaved, buttonText }: Props) {
+    const { t, tc } = useLanguage();
     const [categories, setCategories] = useState<any[]>([]);
     const [audience, setAudience] = useState("");
     const [picked, setPicked] = useState<string[]>([]);
@@ -51,8 +53,8 @@ export default function PreferencesForm({ saved, onSaved, buttonText = "Save my 
     };
 
     const handleSave = async () => {
-        if (!audience) return setError("Please choose who you shop for");
-        if (picked.length === 0) return setError("Pick at least one category you like");
+        if (!audience) return setError(t("quiz.chooseAudience"));
+        if (picked.length === 0) return setError(t("quiz.chooseCategory"));
 
         try {
             const { min, max } = budgets[budget];
@@ -62,7 +64,7 @@ export default function PreferencesForm({ saved, onSaved, buttonText = "Save my 
                 budgetMin: min ?? undefined,
                 budgetMax: max ?? undefined,
             });
-            message.success("Thank you, your recommendations are updated");
+            message.success(t("quiz.thanks"));
             onSaved(res.data);
         } catch (err: any) {
             setError(String(err.response?.data?.message));
@@ -74,33 +76,33 @@ export default function PreferencesForm({ saved, onSaved, buttonText = "Save my 
     return (
         <div className="pref-form">
             <div>
-                <div className="pref-question">Who do you shop for?</div>
+                <div className="pref-question">{t("quiz.who")}</div>
                 <div className="pref-options">
                     {audiences.map(a => (
                         <button key={a.value} type="button" className={chip(audience === a.value)} onClick={() => setAudience(a.value)}>
-                            {a.label}
+                            {t(a.label)}
                         </button>
                     ))}
                 </div>
             </div>
 
             <div>
-                <div className="pref-question">What do you love? (pick any)</div>
+                <div className="pref-question">{t("quiz.love")}</div>
                 <div className="pref-options">
                     {categories.map(c => (
                         <button key={c.slug} type="button" className={chip(picked.includes(c.slug))} onClick={() => toggleCategory(c.slug)}>
-                            {c.name}
+                            {tc(c)}
                         </button>
                     ))}
                 </div>
             </div>
 
             <div>
-                <div className="pref-question">Your budget per piece</div>
+                <div className="pref-question">{t("quiz.budget")}</div>
                 <div className="pref-options">
                     {budgets.map((b, index) => (
                         <button key={b.label} type="button" className={chip(budget === index)} onClick={() => setBudget(index)}>
-                            {b.label}
+                            {t(b.label)}
                         </button>
                     ))}
                 </div>
@@ -108,7 +110,7 @@ export default function PreferencesForm({ saved, onSaved, buttonText = "Save my 
 
             {error && <div className="pref-error">{error}</div>}
 
-            <button type="button" className="pref-save" onClick={handleSave}>{buttonText}</button>
+            <button type="button" className="pref-save" onClick={handleSave}>{buttonText || t("quiz.save")}</button>
         </div>
     );
 }

@@ -11,24 +11,26 @@ import { apiEndpoints, BASE_URL, statusCodeRegex } from "@/utils/constants";
 import { message } from 'antd';
 import CatalogToolbar from "@/components/catalog-toolbar/CatalogToolbar";
 import PreferencesPoll from "@/components/preferences/PreferencesPoll";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 // If the customer closes the quiz, ask again after this long
 const QUIZ_REPEAT_MS = 10 * 60 * 1000;
 
 export default function Home() {
+  const { t, tc } = useLanguage();
   const addToCartSuccess = () => {
-    message.success('Added to cart!');
+    message.success(t("toast.cartAdded"));
   };
 
   const addToCartError = () => {
-    message.error('Error adding to cart!');
+    message.error(t("toast.cartError"));
   };
   const addToWishListSuccess = () => {
-    message.success('Added to wishlist!');
+    message.success(t("toast.wishlistAdded"));
   };
 
   const addToWishListError = () => {
-    message.error('Error adding to wishlist!');
+    message.error(t("toast.wishlistError"));
   };
 
   const [selectedProductId, setSelectedProductId] = useState("");
@@ -102,10 +104,10 @@ export default function Home() {
     e.preventDefault();
     apiClient.post(apiEndpoints.newsletter, { email: newsletterEmail })
       .then(() => {
-        message.success("Welcome to the Guild! We will be in touch.");
+        message.success(t("home.newsletter.success"));
         setNewsletterEmail("");
       })
-      .catch(() => message.error("Please enter a valid email address"));
+      .catch(() => message.error(t("home.newsletter.error")));
   };
 
   const closeQuiz = () => {
@@ -130,7 +132,7 @@ export default function Home() {
     <div className="main-wrapper">
       {/* ─── NEW: Top Announcement Banner ─── */}
       <div className="promo-announcement-bar">
-        <span>✨ Complimented Express Shipping on Orders Over $150 | Handcrafted in Tbilisi</span>
+        <span>{t("home.promoBar")}</span>
       </div>
 
       <Header
@@ -160,25 +162,25 @@ export default function Home() {
           {/* ─── NEW: E-Commerce Hero Banner ─── */}
           <section className="hero-promo-banner">
             <div className="hero-promo-content">
-              <span className="promo-tag">Exclusive Collection</span>
-              <h2>Authentic Georgian Craftsmanship</h2>
-              <p>Explore centuries-old artisan traditions curated for contemporary living.</p>
+              <span className="promo-tag">{t("home.heroTag")}</span>
+              <h2>{t("home.heroTitle")}</h2>
+              <p>{t("home.heroText")}</p>
               <button
                 type="button"
                 className="promo-cta-btn"
                 onClick={() => document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" })}
               >
-                Explore Highlights
+                {t("home.heroButton")}
               </button>
             </div>
           </section>
 
           {/* ─── NEW: Trust Badges / Value Props Bar ─── */}
           <section className="value-props-bar">
-            <div className="value-prop-item"><span className="prop-icon">🚚</span><div><h4>Express Worldwide</h4><p>Fully insured delivery</p></div></div>
-            <div className="value-prop-item"><span className="prop-icon">✨</span><div><h4>100% Authentic</h4><p>Handcrafted by Georgian masters</p></div></div>
-            <div className="value-prop-item"><span className="prop-icon">🔒</span><div><h4>Secure Payments</h4><p>Encrypted checkout</p></div></div>
-            <div className="value-prop-item"><span className="prop-icon">🎁</span><div><h4>Signature Packaging</h4><p>Ready for luxury gifting</p></div></div>
+            <div className="value-prop-item"><span className="prop-icon">🚚</span><div><h4>{t("home.valueProps.shippingTitle")}</h4><p>{t("home.valueProps.shippingText")}</p></div></div>
+            <div className="value-prop-item"><span className="prop-icon">✨</span><div><h4>{t("home.valueProps.authenticTitle")}</h4><p>{t("home.valueProps.authenticText")}</p></div></div>
+            <div className="value-prop-item"><span className="prop-icon">🔒</span><div><h4>{t("home.valueProps.secureTitle")}</h4><p>{t("home.valueProps.secureText")}</p></div></div>
+            <div className="value-prop-item"><span className="prop-icon">🎁</span><div><h4>{t("home.valueProps.packagingTitle")}</h4><p>{t("home.valueProps.packagingText")}</p></div></div>
           </section>
 
           {/* ─── NEW: Category Pills & Header Controls ─── */}
@@ -190,13 +192,13 @@ export default function Home() {
             <div className="rec-banner">
               {productsList.personalized ? (
                 <>
-                  <span>✦ Picked for your taste.</span>
-                  <Link href="/profile-page">Edit your preferences</Link>
+                  <span>{t("home.recommended.personalized")}</span>
+                  <Link href="/profile-page">{t("home.recommended.edit")}</Link>
                 </>
               ) : (
                 <>
-                  <span>Recommendations may be less precise until you tell us what you like.</span>
-                  <button type="button" onClick={() => setShowQuiz(true)}>Take the 30-second quiz</button>
+                  <span>{t("home.recommended.notPersonalized")}</span>
+                  <button type="button" onClick={() => setShowQuiz(true)}>{t("home.recommended.takeQuiz")}</button>
                 </>
               )}
             </div>
@@ -205,13 +207,13 @@ export default function Home() {
           {/* ─── YOUR ORIGINAL PRODUCT GRID MAP (with subtle card tags added) ─── */}
           <div className="productsGrid">
             {visibleProducts.length === 0 && (
-              <p className="catalog-empty">No pieces match your choices. Try removing a filter.</p>
+              <p className="catalog-empty">{t("home.empty")}</p>
             )}
             {visibleProducts.map((product: any) => (
               <div key={product.id} className="productCard">
 
                 {/* NEW: Stock Badge Overlay */}
-                <span className="product-badge">{product.stock && product.stock !== null ? product.stock : "0"} In Stock</span>
+                <span className="product-badge">{t("home.inStock", { count: product.stock || 0 })}</span>
 
                 <Link
                   href={`/item-page/${product.id}`}
@@ -225,7 +227,7 @@ export default function Home() {
                   <div className="product-details">
                     {/* NEW: Category Tag */}
                     <span className="product-category-tag">
-                      {typeof product.category === 'string' ? product.category : product.category?.name || 'Artisan Collection'}
+                      {tc(product.category)}
                     </span>
 
                     <h3>{product.title}</h3>
@@ -248,10 +250,10 @@ export default function Home() {
                 {/* ─── YOUR ORIGINAL BUTTON GROUP (100% UNTOUCHED) ─── */}
                 <div className="buttonGroup">
                   <button type="button" className="addToCartBtn" onClick={() => addToCart(product.id)}>
-                    Add to Cart
+                    {t("common.addToCartShort")}
                   </button>
                   <button type="button" className="wishlistBtn" onClick={() => addToWishList(product.id)}>
-                    Add to wishlist
+                    {t("common.addToWishlistShort")}
                   </button>
                   <Link
                     href={`/item-page/${product.id}`}
@@ -259,7 +261,7 @@ export default function Home() {
                     style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
                     onClick={() => setSelectedProductId(product.id)}
                   >
-                    Watch Item
+                    {t("common.watchItem")}
                   </Link>
                 </div>
 
@@ -270,18 +272,18 @@ export default function Home() {
           {/* ─── NEW: Newsletter Block ─── */}
           <section className="newsletter-section">
             <div className="newsletter-card">
-              <span className="newsletter-badge">Join The Guild</span>
-              <h3>Receive Private Collection Drops</h3>
-              <p>Be the first to access limited artisan releases and private events.</p>
+              <span className="newsletter-badge">{t("home.newsletter.badge")}</span>
+              <h3>{t("home.newsletter.title")}</h3>
+              <p>{t("home.newsletter.text")}</p>
               <form className="newsletter-form" onSubmit={handleSubscribe}>
                 <input
                   type="email"
                   required
-                  placeholder="Enter your email address..."
+                  placeholder={t("home.newsletter.placeholder")}
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                 />
-                <button type="submit">Subscribe</button>
+                <button type="submit">{t("home.newsletter.button")}</button>
               </form>
             </div>
           </section>
@@ -291,39 +293,39 @@ export default function Home() {
         /* ================= LOGGED OUT: TBILISI STORY HERO ================= */
         <div className="tbilisi-story-container">
           <div className="story-hero-content">
-            <span className="story-badge">Discover Tbilisium</span>
-            <h1>Where Ancient Crafts Meet Modern Luxury</h1>
+            <span className="story-badge">{t("home.story.badge")}</span>
+            <h1>{t("home.story.title")}</h1>
             <p className="story-description">
-              Inspired by the cobblestone streets, vibrant balcony architectures, and centuries-old artisan traditions of Tbilisi, Georgia. We curate unique pieces that celebrate authentic heritage and timeless design.
+              {t("home.story.description")}
             </p>
 
             {/* NEW: Quick Stats Accent Row */}
             <div className="hero-stats-row">
-              <div className="stat-item"><h3>100%</h3><p>Authentic Crafts</p></div>
+              <div className="stat-item"><h3>100%</h3><p>{t("home.story.statCrafts")}</p></div>
               <div className="stat-divider"></div>
-              <div className="stat-item"><h3>250+</h3><p>Master Artisans</p></div>
+              <div className="stat-item"><h3>250+</h3><p>{t("home.story.statArtisans")}</p></div>
               <div className="stat-divider"></div>
-              <div className="stat-item"><h3>15k+</h3><p>Happy Collectors</p></div>
+              <div className="stat-item"><h3>15k+</h3><p>{t("home.story.statCollectors")}</p></div>
             </div>
 
             {/* Feature Highlights */}
             <div className="story-features">
               <div className="story-feature-card">
                 <div className="feature-icon">✨</div>
-                <h3>Handcrafted Elegance</h3>
-                <p>Every piece is selected for its distinct artistic character and Georgian roots.</p>
+                <h3>{t("home.story.feature1Title")}</h3>
+                <p>{t("home.story.feature1Text")}</p>
               </div>
 
               <div className="story-feature-card">
                 <div className="feature-icon">🏛️</div>
-                <h3>Tbilisi Heritage</h3>
-                <p>Connecting historic craftsmanship with a modern aesthetic experience.</p>
+                <h3>{t("home.story.feature2Title")}</h3>
+                <p>{t("home.story.feature2Text")}</p>
               </div>
 
               <div className="story-feature-card">
                 <div className="feature-icon">🔒</div>
-                <h3>Exclusive Access</h3>
-                <p>Sign in to unlock full catalog pricing, personalized wishlists, and express checkout.</p>
+                <h3>{t("home.story.feature3Title")}</h3>
+                <p>{t("home.story.feature3Text")}</p>
               </div>
             </div>
 
@@ -337,7 +339,7 @@ export default function Home() {
                   setIsModalOpen(true);
                 }}
               >
-                Sign In to Shop Collection
+                {t("home.story.signInCta")}
               </button>
 
               <button
@@ -348,7 +350,7 @@ export default function Home() {
                   setIsModalOpen(true);
                 }}
               >
-                Create an Account
+                {t("home.story.createAccountCta")}
               </button>
             </div>
           </div>

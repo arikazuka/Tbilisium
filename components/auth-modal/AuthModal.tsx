@@ -3,6 +3,7 @@ import "./authmodal.css";
 import { useState } from "react";
 import { apiClient } from "@/apiClient/apilClient";
 import { message } from 'antd';
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 type AuthModalProps = {
     setIsModalOpen: (value: boolean) => void
@@ -20,6 +21,7 @@ type ResponseError = {
 }
 
 const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, username, setUsername }: AuthModalProps) => {
+    const { t } = useLanguage();
 
 
     const [password, setPassword] = useState("");
@@ -69,7 +71,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
 
             // Modern Pop-Up Notification
             message.success({
-                content: `Login successfull! You can now shop the collection`,
+                content: t("auth.loginSuccess"),
                 duration: 3,
                 style: { marginTop: '10vh' },
             });
@@ -88,7 +90,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
     const handleRegisterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (registerPassword !== registerConfirmPassword) {
-            setErrorMessage('Passwords do not match');
+            setErrorMessage(t("auth.mismatch"));
             return;
         }
 
@@ -105,7 +107,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
 
             // Modern Pop-Up Notification
             message.success({
-                content: `Register successfull! You can now shop the collection`,
+                content: t("auth.registerSuccess"),
                 duration: 3,
                 style: { marginTop: '10vh' },
             });
@@ -131,7 +133,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
                 <div className="auth-header">
                     <span className="auth-badge">Tbilisium</span>
                     <h2 className="auth-title">
-                        {activeTab === "login" ? "Welcome Back" : "Create an Account"}
+                        {activeTab === "login" ? t("auth.welcomeBack") : t("auth.createAccount")}
                     </h2>
                 </div>
 
@@ -142,14 +144,14 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
                         className={`tab-btn ${activeTab === "login" ? "active" : ""}`}
                         onClick={() => setActiveTab("login")}
                     >
-                        Login
+                        {t("auth.tabLogin")}
                     </button>
                     <button
                         type="button"
                         className={`tab-btn ${activeTab === "register" ? "active" : ""}`}
                         onClick={() => setActiveTab("register")}
                     >
-                        Register
+                        {t("auth.tabRegister")}
                     </button>
                 </div>
 
@@ -157,13 +159,13 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
                 {activeTab === "login" && (
                     <form className="auth-form" onSubmit={handleLoginSubmit}>
                         <div className="input-group">
-                            <label htmlFor="login-username">Email</label>
+                            <label htmlFor="login-username">{t("auth.email")}</label>
                             <input
                                 value={loginEmail}
                                 onChange={(e) => setLoginEmail(e.target.value)}
                                 id="login-username"
                                 type="text"
-                                placeholder="Enter your email"
+                                placeholder={t("auth.emailPlaceholder")}
                             />
                         </div>
                         {errorMessage && (
@@ -175,7 +177,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
 
 
                         <div className="input-group">
-                            <label htmlFor="login-password">Password</label>
+                            <label htmlFor="login-password">{t("auth.password")}</label>
                             <input
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
@@ -186,7 +188,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
                         </div>
 
                         <button type="submit" className="submit-btn">
-                            Login
+                            {t("auth.loginButton")}
                         </button>
                     </form>
                 )}
@@ -195,44 +197,44 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
                 {activeTab === "register" && (
                     <form className="auth-form" onSubmit={handleRegisterSubmit}>
                         <div className="input-group">
-                            <label htmlFor="reg-email">Email</label>
+                            <label htmlFor="reg-email">{t("auth.email")}</label>
                             <input
                                 value={registerEmail}
                                 onChange={(e) => setRegisterEmail(e.target.value)}
                                 id="reg-email"
                                 type="text"
-                                placeholder="Enter your email"
+                                placeholder={t("auth.emailPlaceholder")}
                             />
                         </div>
                         <div className="input-group">
-                            <label htmlFor="reg-username">Username</label>
+                            <label htmlFor="reg-username">{t("auth.username")}</label>
                             <input
                                 value={registerUsername}
                                 onChange={(e) => setRegisterUsername(e.target.value)}
                                 id="reg-username"
                                 type="text"
-                                placeholder="Choose a username"
+                                placeholder={t("auth.usernamePlaceholder")}
                             />
                         </div>
 
                         <div className="input-group">
-                            <label htmlFor="reg-password">Password</label>
+                            <label htmlFor="reg-password">{t("auth.password")}</label>
                             <input
                                 value={registerPassword}
                                 onChange={(e) => setRegisterPassword(e.target.value)}
                                 id="reg-password"
                                 type="password"
-                                placeholder="Create a password"
+                                placeholder={t("auth.createPasswordPlaceholder")}
                             />
                         </div>
                         <div className="input-group">
-                            <label htmlFor="reg-password">Confirm Password</label>
+                            <label htmlFor="reg-password">{t("auth.confirmPassword")}</label>
                             <input
                                 value={registerConfirmPassword}
                                 onChange={(e) => setRegisterConfirmPassword(e.target.value)}
                                 id="reg-password"
                                 type="password"
-                                placeholder="Confirm Password"
+                                placeholder={t("auth.confirmPlaceholder")}
                             />
                         </div>
                         {errorMessage && (
@@ -243,7 +245,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
                         )}
 
                         <button type="submit" className="submit-btn">
-                            Register
+                            {t("auth.registerButton")}
                         </button>
                     </form>
                 )}

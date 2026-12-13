@@ -8,8 +8,10 @@ import "./profileStyle.css";
 import { apiClient } from "@/apiClient/apilClient"
 import { apiEndpoints } from "@/utils/constants"
 import PreferencesForm from "@/components/preferences/PreferencesForm";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export default function ProfilePage() {
+    const { t } = useLanguage();
 
 
     const [username, setUsername] = useState("");
@@ -91,7 +93,7 @@ export default function ProfilePage() {
             setCurrentPassword("");
             setNewPassword("");
             setError("");
-            message.success("Password updated");
+            message.success(t("profile.passwordUpdated"));
         } catch (err: any) {
             setError(String(err.response?.data?.message));
         }
@@ -166,7 +168,7 @@ export default function ProfilePage() {
                             <div>{name}</div>
                         </div>
                         <label htmlFor="avatar-file-input" className="change-btn">
-                            Change
+                            {t("profile.changeAvatar")}
                         </label>
                         <input id="avatar-file-input" type="file" accept="image/*" hidden onChange={handleAvatarChange} />
                     </div>
@@ -184,18 +186,18 @@ export default function ProfilePage() {
                     {/* 2. Editable Name & Phone Form */}
                     <form className="profile-form" onSubmit={handleSaveProfile}>
                         <div className="form-field">
-                            <label htmlFor="name-input">NAME</label>
+                            <label htmlFor="name-input">{t("profile.name")}</label>
                             <input
                                 id="name-input"
                                 type="text"
-                                placeholder="John Doe"
+                                placeholder={t("profile.namePlaceholder")}
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
                             />
                         </div>
 
                         <div className="form-field">
-                            <label htmlFor="phone-input">PHONE</label>
+                            <label htmlFor="phone-input">{t("profile.phone")}</label>
                             <input
                                 id="phone-input"
                                 type="tel"
@@ -206,7 +208,7 @@ export default function ProfilePage() {
                         </div>
 
                         <button type="submit" className="primary-btn">
-                            Save
+                            {t("profile.save")}
                         </button>
                     </form>
 
@@ -215,34 +217,34 @@ export default function ProfilePage() {
                         <div className="stat-box">
                             {/* 👈 Remove .items if wishlist is already an array */}
                             <span className="stat-value">{wishlist?.length || 0}</span>
-                            <span className="stat-label">WISHLIST</span>
+                            <span className="stat-label">{t("profile.wishlist")}</span>
                         </div>
 
                         <div className="stat-box">
                             {/* 👈 Remove .items if cart is already an array */}
                             <span className="stat-value">{cart?.length || 0}</span>
-                            <span className="stat-label">CART</span>
+                            <span className="stat-label">{t("profile.cart")}</span>
                         </div>
                     </div>
 
                     {/* Taste preferences, used for "Recommended for you" */}
                     <div className="password-section">
-                        <h2 className="section-title">YOUR TASTE</h2>
+                        <h2 className="section-title">{t("profile.tasteTitle")}</h2>
                         <p className="taste-note">
                             {preference === null
-                                ? "You haven't told us what you like yet, so your recommendations may be less precise."
-                                : "We use this to choose the pieces we recommend to you."}
+                                ? t("profile.tasteEmpty")
+                                : t("profile.tasteSaved")}
                         </p>
-                        <PreferencesForm saved={preference} onSaved={setPreference} buttonText="Save my taste" />
+                        <PreferencesForm saved={preference} onSaved={setPreference} />
                     </div>
 
                     {/* 4. Change Password Form */}
                     <div className="password-section">
-                        <h2 className="section-title">CHANGE PASSWORD</h2>
+                        <h2 className="section-title">{t("profile.passwordTitle")}</h2>
 
                         <form className="profile-form" onSubmit={handleChangePassword}>
                             <div className="form-field">
-                                <label htmlFor="current-password">CURRENT PASSWORD</label>
+                                <label htmlFor="current-password">{t("profile.currentPassword")}</label>
                                 <input
                                     id="current-password"
                                     type="password"
@@ -253,7 +255,7 @@ export default function ProfilePage() {
                             </div>
 
                             <div className="form-field">
-                                <label htmlFor="new-password">NEW PASSWORD</label>
+                                <label htmlFor="new-password">{t("profile.newPassword")}</label>
                                 <input
                                     id="new-password"
                                     type="password"
@@ -264,7 +266,7 @@ export default function ProfilePage() {
                             </div>
 
                             <button type="submit" className="secondary-btn">
-                                Update Password
+                                {t("profile.updatePassword")}
                             </button>
                         </form>
                     </div>

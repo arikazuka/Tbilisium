@@ -1,6 +1,7 @@
 'use client';
 
 import PreferencesForm from "./PreferencesForm";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import "./preferences.css";
 
 type Props = {
@@ -10,20 +11,21 @@ type Props = {
 
 // The style quiz shown as a popup
 export default function PreferencesPoll({ onClose, onSaved }: Props) {
+    const { t } = useLanguage();
     return (
         <div className="pref-overlay">
             <div className="pref-card">
-                <span className="pref-badge">Personal selection</span>
-                <h2>Let us choose for you</h2>
+                <span className="pref-badge">{t("quiz.badge")}</span>
+                <h2>{t("quiz.title")}</h2>
                 <p className="pref-intro">
-                    Three quick questions and we will show you the pieces that suit your taste.
+                    {t("quiz.intro")}
                 </p>
 
-                <PreferencesForm onSaved={onSaved} buttonText="Show my recommendations" />
+                <PreferencesForm onSaved={onSaved} buttonText={t("quiz.showRecommendations")} />
 
-                <button type="button" className="pref-later" onClick={onClose}>Maybe later</button>
+                <button type="button" className="pref-later" onClick={onClose}>{t("quiz.later")}</button>
                 <p className="pref-warning">
-                    Without your answers, recommendations may be less precise.
+                    {t("quiz.warning")}
                 </p>
             </div>
         </div>

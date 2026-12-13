@@ -2,38 +2,39 @@
 
 import { useEffect, useState } from "react";
 import { FilterOutlined, SearchOutlined } from "@ant-design/icons";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { apiClient } from "@/apiClient/apilClient";
 import { apiEndpoints } from "@/utils/constants";
 import "./catalog-toolbar.css";
 
 const tabs = [
-    { key: "all", label: "All" },
-    { key: "recommended", label: "✦ Recommended for you" },
-    { key: "top", label: "Top Rated" },
-    { key: "sale", label: "On Sale" },
-    { key: "last", label: "Last Pieces" },
-    { key: "under300", label: "Under $300" },
+    { key: "all", label: "catalog.tabs.all" },
+    { key: "recommended", label: "catalog.tabs.recommended" },
+    { key: "top", label: "catalog.tabs.top" },
+    { key: "sale", label: "catalog.tabs.sale" },
+    { key: "last", label: "catalog.tabs.last" },
+    { key: "under300", label: "catalog.tabs.under300" },
 ];
 
 const sorts = [
-    { key: "featured", label: "Featured" },
-    { key: "price-asc", label: "Price: low to high" },
-    { key: "price-desc", label: "Price: high to low" },
-    { key: "rating", label: "Top rated" },
+    { key: "featured", label: "catalog.sorts.featured" },
+    { key: "price-asc", label: "catalog.sorts.priceAsc" },
+    { key: "price-desc", label: "catalog.sorts.priceDesc" },
+    { key: "rating", label: "catalog.sorts.rating" },
 ];
 
 const prices = [
-    { label: "Any price", min: null, max: null },
-    { label: "Under $300", min: null, max: 300 },
-    { label: "$300 – $800", min: 300, max: 800 },
-    { label: "$800 – $2,000", min: 800, max: 2000 },
-    { label: "$2,000 and up", min: 2000, max: null },
+    { label: "catalog.prices.any", min: null, max: null },
+    { label: "catalog.prices.under300", min: null, max: 300 },
+    { label: "catalog.prices.from300", min: 300, max: 800 },
+    { label: "catalog.prices.from800", min: 800, max: 2000 },
+    { label: "catalog.prices.from2000", min: 2000, max: null },
 ];
 
 const ratings = [
-    { label: "Any rating", value: 0 },
-    { label: "4★ & up", value: 4 },
-    { label: "4.5★ & up", value: 4.5 },
+    { label: "catalog.ratings.any", value: 0 },
+    { label: "catalog.ratings.r4", value: 4 },
+    { label: "catalog.ratings.r45", value: 4.5 },
 ];
 
 const noFilters = { category: "", brand: "", price: 0, rating: 0, inStock: false };
@@ -44,6 +45,7 @@ type Props = {
 };
 
 export default function CatalogToolbar({ count, onChange }: Props) {
+    const { t, tc } = useLanguage();
     const [tab, setTab] = useState("all");
     const [searchText, setSearchText] = useState("");
     const [search, setSearch] = useState("");
@@ -102,8 +104,8 @@ export default function CatalogToolbar({ count, onChange }: Props) {
         <>
             <section className="catalog-header-section">
                 <div className="catalog-title-group">
-                    <h2>Curated Catalog</h2>
-                    <span className="catalog-count">{count} Items Available</span>
+                    <h2>{t("catalog.title")}</h2>
+                    <span className="catalog-count">{t("catalog.count", { count })}</span>
                 </div>
 
                 {!isRecommended && (
@@ -113,28 +115,28 @@ export default function CatalogToolbar({ count, onChange }: Props) {
                             <input
                                 className="catalog-search"
                                 type="search"
-                                placeholder="Search the collection..."
+                                placeholder={t("catalog.searchPlaceholder")}
                                 value={searchText}
                                 onChange={(e) => setSearchText(e.target.value)}
                             />
                         </div>
                         <select className="catalog-sort" value={sort} onChange={(e) => setSort(e.target.value)}>
-                            {sorts.map(s => <option key={s.key} value={s.key}>{s.label}</option>)}
+                            {sorts.map(s => <option key={s.key} value={s.key}>{t(s.label)}</option>)}
                         </select>
                     </div>
                 )}
             </section>
 
             <div className="catalog-tabs">
-                {tabs.map(t => (
-                    <button key={t.key} type="button" className={pill(tab === t.key)} onClick={() => setTab(t.key)}>
-                        {t.label}
+                {tabs.map(item => (
+                    <button key={item.key} type="button" className={pill(tab === item.key)} onClick={() => setTab(item.key)}>
+                        {t(item.label)}
                     </button>
                 ))}
                 <span className="tabs-spacer" />
                 {!isRecommended && (
                     <button type="button" className={`${pill(panelOpen)} filter-toggle`} onClick={() => setPanelOpen(!panelOpen)}>
-                        <FilterOutlined /> Filters {activeFilters > 0 && <span className="filter-count">{activeFilters}</span>}
+                        <FilterOutlined /> {t("catalog.filters")} {activeFilters > 0 && <span className="filter-count">{activeFilters}</span>}
                     </button>
                 )}
             </div>
@@ -142,18 +144,18 @@ export default function CatalogToolbar({ count, onChange }: Props) {
             {panelOpen && !isRecommended && (
                 <div className="filter-panel">
                     <div>
-                        <div className="filter-group-title">Category</div>
+                        <div className="filter-group-title">{t("catalog.groups.category")}</div>
                         <div className="filter-options">
                             {categories.map(c => (
                                 <button key={c.slug} type="button" className={pill(filters.category === c.slug)} onClick={() => pick("category", c.slug)}>
-                                    {c.name}
+                                    {tc(c)}
                                 </button>
                             ))}
                         </div>
                     </div>
 
                     <div>
-                        <div className="filter-group-title">Atelier</div>
+                        <div className="filter-group-title">{t("catalog.groups.atelier")}</div>
                         <div className="filter-options">
                             {brands.map(b => (
                                 <button key={b.brand} type="button" className={pill(filters.brand === b.brand)} onClick={() => pick("brand", b.brand)}>
@@ -164,39 +166,39 @@ export default function CatalogToolbar({ count, onChange }: Props) {
                     </div>
 
                     <div>
-                        <div className="filter-group-title">Price</div>
+                        <div className="filter-group-title">{t("catalog.groups.price")}</div>
                         <div className="filter-options">
                             {prices.map((p, index) => (
                                 <button key={p.label} type="button" className={pill(filters.price === index)} onClick={() => setFilters({ ...filters, price: index })}>
-                                    {p.label}
+                                    {t(p.label)}
                                 </button>
                             ))}
                         </div>
                     </div>
 
                     <div>
-                        <div className="filter-group-title">Rating</div>
+                        <div className="filter-group-title">{t("catalog.groups.rating")}</div>
                         <div className="filter-options">
                             {ratings.map(r => (
                                 <button key={r.label} type="button" className={pill(filters.rating === r.value)} onClick={() => setFilters({ ...filters, rating: r.value })}>
-                                    {r.label}
+                                    {t(r.label)}
                                 </button>
                             ))}
                         </div>
                     </div>
 
                     <div>
-                        <div className="filter-group-title">Availability</div>
+                        <div className="filter-group-title">{t("catalog.groups.availability")}</div>
                         <div className="filter-options">
                             <button type="button" className={pill(filters.inStock)} onClick={() => setFilters({ ...filters, inStock: !filters.inStock })}>
-                                In stock only
+                                {t("catalog.inStockOnly")}
                             </button>
                         </div>
                     </div>
 
                     <div className="filter-footer">
-                        <span>{count} Items Available</span>
-                        <button type="button" className="filter-reset" onClick={() => setFilters(noFilters)}>Reset filters</button>
+                        <span>{t("catalog.count", { count })}</span>
+                        <button type="button" className="filter-reset" onClick={() => setFilters(noFilters)}>{t("catalog.reset")}</button>
                     </div>
                 </div>
             )}

@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { apiClient } from "@/apiClient/apilClient";
 import { apiEndpoints } from "@/utils/constants";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import LanguageSwitcher from "@/components/language-switcher/LanguageSwitcher";
 import "./header.styles.css";
 import {
     UserOutlined,
@@ -34,6 +36,7 @@ const Header = ({
     wishlistCount = 0,
     cartCount = 0,
 }: HeaderProps) => {
+    const { t } = useLanguage();
 
     const handleClickLogin = () => {
         setIsModalOpen(true);
@@ -77,23 +80,23 @@ const Header = ({
     const userMenuItems: MenuProps['items'] = [
         {
             key: 'profile',
-            label: <Link href="/profile-page">My Profile</Link>,
+            label: <Link href="/profile-page">{t("header.myProfile")}</Link>,
             icon: <UserOutlined />,
         },
         {
             key: 'wishlist',
-            label: <Link href="/wishlist-page">Saved Wishlist</Link>,
+            label: <Link href="/wishlist-page">{t("header.wishlist")}</Link>,
             icon: <HeartOutlined />,
         },
         {
             key: 'cart',
-            label: <Link href="/cart-page">Shopping Cart</Link>,
+            label: <Link href="/cart-page">{t("header.cart")}</Link>,
             icon: <ShoppingCartOutlined />,
         },
         { type: 'divider' },
         {
             key: 'logout',
-            label: <Link href="/">Logout</Link>,
+            label: <Link href="/">{t("header.logout")}</Link>,
             icon: <LogoutOutlined />,
             danger: true,
             onClick: handleLogout,
@@ -110,11 +113,12 @@ const Header = ({
 
             {/* Nav */}
             <nav className="right">
+                <LanguageSwitcher />
                 {signedIn ? (
                     <div className="user-nav">
 
                         {/* Wishlist chip */}
-                        <Link href="/wishlist-page" className="wishlist-btn" aria-label="Wishlist">
+                        <Link href="/wishlist-page" className="wishlist-btn" aria-label={t("header.wishlist")}>
                             ❤️
                             {wishlistCount > 0 && (
                                 <span className="chip-count">{wishlistCount}</span>
@@ -124,7 +128,7 @@ const Header = ({
                         <div className="nav-sep" />
 
                         {/* Cart chip */}
-                        <Link href="/cart-page" className="cart-btn" aria-label="Cart">
+                        <Link href="/cart-page" className="cart-btn" aria-label={t("header.cart")}>
                             🛒
                             {cartCount > 0 && (
                                 <span className="chip-count">{cartCount}</span>
@@ -155,10 +159,10 @@ const Header = ({
                 ) : (
                     <>
                         <button type="button" className="btn-sign-in" onClick={handleClickLogin}>
-                            Sign In
+                            {t("header.signIn")}
                         </button>
                         <button type="button" className="btn-sign-up" onClick={handleClickRegister}>
-                            Sign Up
+                            {t("header.signUp")}
                         </button>
                     </>
                 )}

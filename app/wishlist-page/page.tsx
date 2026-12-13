@@ -7,9 +7,11 @@ import { apiEndpoints } from "@/utils/constants";
 import Header from "@/components/header/Header";
 import AuthModal from "@/components/auth-modal/AuthModal";
 import { message } from 'antd';
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 
 const WishlistPage = () => {
+    const { t, tc } = useLanguage();
     const [signedIn, setSignedIn] = useState(false);
     const [username, setUsername] = useState("");
 
@@ -20,11 +22,11 @@ const WishlistPage = () => {
 
 
     const success = () => {
-        message.success('Added to cart!');
+        message.success(t("toast.cartAdded"));
     };
 
     const error = () => {
-        message.error('Error adding to cart!');
+        message.error(t("toast.cartError"));
     };
 
     // Fetch Wishlist Data directly
@@ -97,32 +99,30 @@ const WishlistPage = () => {
             <div className="wishlist-container">
 
                 <div className="wishlist-header">
-                    <h1>My Wishlist</h1>
-                    <span className="item-count">{wishlistData.length} Saved Items</span>
+                    <h1>{t("wishlist.title")}</h1>
+                    <span className="item-count">{t("wishlist.saved", { count: wishlistData.length })}</span>
                 </div>
 
                 {loading ? (
                     <div style={{ textAlign: 'center', color: '#c5a059', padding: '40px 0' }}>
-                        Loading your wishlist...
+                        {t("wishlist.loading")}
                     </div>
                 ) : wishlistData.length === 0 ? (
                     <div style={{ textAlign: 'center', color: '#a38c7e', padding: '40px 0' }}>
-                        Your wishlist is currently empty.
+                        {t("wishlist.empty")}
                     </div>
                 ) : (
                     <div className="wishlist-grid">
                         {wishlistData.map((item, index) => {
                             const product = item.product || item;
 
-                            const categoryText = typeof product.category === 'string'
-                                ? product.category
-                                : product.category?.name || 'Category';
+                            const categoryText = tc(product.category);
 
                             return (
                                 <div key={item.id || product.id || index} className="wishlist-card">
 
                                     {/* Static Delete Button */}
-                                    <button type="button" className="remove-btn" title="Remove from wishlist" onClick={() => { DeleteItems(product.id), console.log("product", product.id, "item", item.id) }}>
+                                    <button type="button" className="remove-btn" title={t("wishlist.removeTitle")} onClick={() => { DeleteItems(product.id), console.log("product", product.id, "item", item.id) }}>
                                         ✕
                                     </button>
 
@@ -144,7 +144,7 @@ const WishlistPage = () => {
                                     </div>
 
                                     <button type="button" className="move-to-cart-btn" onClick={() => { addToCart(product.id), console.log("product", product.id, "item", item.id) }}>
-                                        Add to Cart
+                                        {t("common.addToCart")}
                                     </button>
 
                                 </div>

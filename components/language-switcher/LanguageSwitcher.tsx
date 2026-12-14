@@ -42,7 +42,7 @@ export default function LanguageSwitcher() {
     }));
 
     return (
-        <Dropdown menu={{ items, selectedKeys: [lang] }} placement="bottomRight" trigger={["click"]} overlayClassName="tbilisium-dropdown">
+        <Dropdown menu={{ items, selectedKeys: [lang] }} placement="bottomRight" trigger={["click"]} classNames={{ root: "tbilisium-dropdown" }}>
             <button type="button" className="lang-btn" aria-label="Language">
                 {current.flag}
                 <span>{current.label}</span>

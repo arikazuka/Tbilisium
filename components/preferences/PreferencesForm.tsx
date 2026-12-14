@@ -101,7 +101,7 @@ export default function PreferencesForm({ saved, onSaved, buttonText }: Props) {
                 <div className="pref-question">{t("quiz.budget")}</div>
                 <div className="pref-options">
                     {budgets.map((b, index) => (
-                        <button key={b.label} type="button" className={chip(budget === index)} onClick={() => setBudget(index)}>
+                        <button key={index} type="button" className={chip(budget === index)} onClick={() => setBudget(index)}>
                             {t(b.label, { min: fp(b.min), max: fp(b.max) })}
                         </button>
                     ))}

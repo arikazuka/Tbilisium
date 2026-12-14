@@ -4,121 +4,323 @@
     box-sizing: border-box;
 }
 
-/* ==========================================
-   Page & Card (same palette as wishlist / cart)
-   ========================================== */
+/* ==========================================================================
+   My account: member card, account menu and panels
+   ========================================================================== */
 .profile-page {
     min-height: 100vh;
-    background-color: #140c0f;
+    background:
+        radial-gradient(circle at 90% 0%, rgba(197, 160, 89, 0.06) 0%, transparent 45%),
+        #140c0f;
     color: #f1e6d0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-.profile-layout {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 40px 20px 80px;
+.account {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
 }
 
-.profile-card {
-    width: 100%;
-    max-width: 480px;
-    background: radial-gradient(circle at top right, rgba(197, 160, 89, 0.05) 0%, transparent 70%), #3b2127;
-    border: 1px solid rgba(197, 160, 89, 0.18);
-    border-radius: 16px;
-    padding: 28px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-}
-
-/* ==========================================
-   Avatar Header
-   ========================================== */
-.avatar-header {
+/* ---------- Member card ---------- */
+.member-card {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 24px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+    gap: 32px;
+    padding: 36px 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    background:
+        radial-gradient(circle at 85% 20%, rgba(197, 160, 89, 0.14) 0%, transparent 55%),
+        linear-gradient(135deg, #4a0e18 0%, #2c0710 60%, #1c0a0f 100%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
 }
 
-.avatar-info {
+/* thin gold foil line on top, like the edge of a membership card */
+.member-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #c5a059, #f1e6d0, #c5a059, transparent);
+}
+
+.member-identity {
     display: flex;
     align-items: center;
-    gap: 16px;
-    font-size: 1.1rem;
-    font-weight: 800;
-    color: #ffffff;
+    gap: 28px;
+    min-width: 0;
 }
 
-.avatar-circle {
-    width: 72px;
-    height: 72px;
+.member-avatar {
+    position: relative;
+    flex-shrink: 0;
+    width: 104px;
+    height: 104px;
     border-radius: 50%;
-    background-color: #211216;
-    overflow: hidden;
     border: 2px solid #c5a059;
-    box-shadow: 0 0 14px rgba(197, 160, 89, 0.25);
-}
-
-.avatar-circle {
+    box-shadow: 0 0 0 6px rgba(197, 160, 89, 0.15), 0 10px 30px rgba(0, 0, 0, 0.5);
+    background: #211216;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
 }
 
-.avatar-initial {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: #c5a059;
-}
-
-.avatar-circle img {
+.member-avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.change-btn {
-    background-color: transparent;
-    border: 1px solid rgba(197, 160, 89, 0.4);
+.member-avatar > span:first-child {
+    font-family: Georgia, serif;
+    font-size: 40px;
     color: #c5a059;
-    font-size: 0.75rem;
+}
+
+.member-avatar-edit {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 6px 0;
+    background: rgba(20, 12, 15, 0.8);
+    color: #e8b96a;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1px;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.member-avatar:hover .member-avatar-edit {
+    opacity: 1;
+}
+
+.member-badge {
+    display: inline-block;
+    min-height: 1.6em;
+    padding: 3px 14px;
+    border: 1px solid rgba(197, 160, 89, 0.5);
+    border-radius: 20px;
+    background: rgba(197, 160, 89, 0.1);
+    color: #e8b96a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
-    padding: 8px 16px;
-    border-radius: 8px;
+}
+
+.member-card h1 {
+    margin: 10px 0 2px;
+    min-height: 1.25em;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    line-height: 1.25;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+.member-email {
+    min-height: 1.6em;
+    color: #cdbca8;
+    font-size: 14px;
+}
+
+.member-stats {
+    display: flex;
+    flex-shrink: 0;
+}
+
+.member-stats div {
+    min-width: 108px;
+    padding: 4px 26px;
+    text-align: center;
+    border-left: 1px solid rgba(197, 160, 89, 0.25);
+}
+
+.member-stats strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 36px;
+    line-height: 1.2;
+    color: #e8b96a;
+}
+
+.member-stats span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #a38c7e;
+    text-transform: uppercase;
+}
+
+/* ---------- Body: menu + panel ---------- */
+.account-body {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 32px;
+    margin-top: 32px;
+    align-items: start;
+}
+
+.account-menu {
+    position: sticky;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 0;
+    border-top: 1px solid rgba(197, 160, 89, 0.25);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+}
+
+.account-menu-item {
+    display: block;
+    width: 100%;
+    padding: 13px 16px;
+    background: none;
+    border: none;
+    border-left: 2px solid transparent;
+    color: #cdbca8;
+    font-size: 15px;
+    text-align: left;
+    text-decoration: none;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
-.change-btn:hover {
-    background-color: rgba(197, 160, 89, 0.12);
-    border-color: #c5a059;
+.account-menu-item:hover {
+    color: #ffffff;
+    background: rgba(197, 160, 89, 0.06);
 }
 
-/* ==========================================
-   Alerts
-   ========================================== */
+.account-menu-item.active {
+    border-left-color: #e8b96a;
+    color: #e8b96a;
+    font-weight: 700;
+    background: rgba(197, 160, 89, 0.1);
+}
+
+.account-menu-item.logout {
+    color: #a38c7e;
+}
+
+.account-menu-sep {
+    height: 1px;
+    margin: 8px 16px;
+    background: rgba(197, 160, 89, 0.15);
+}
+
+/* ---------- Panels ---------- */
+.account-panel {
+    min-height: 420px;
+    padding: 36px 40px;
+    border-radius: 16px;
+    border: 1px solid rgba(197, 160, 89, 0.18);
+    background: radial-gradient(circle at top right, rgba(197, 160, 89, 0.05) 0%, transparent 65%), #211216;
+}
+
+.account-panel-head {
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    position: relative;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+}
+
+.account-panel-head::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 90px;
+    height: 2px;
+    background: linear-gradient(90deg, #c5a059, transparent);
+}
+
+.account-panel-head h2 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    line-height: 1.25;
+    color: #ffffff;
+}
+
+.account-panel-head p {
+    margin-top: 8px;
+    color: #a38c7e;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
 .error-alert {
-    background-color: rgba(239, 68, 68, 0.12);
-    border: 1px solid #ef4444;
-    color: #fca5a5;
-    font-size: 0.8rem;
+    margin-bottom: 20px;
     padding: 10px 14px;
+    border: 1px solid #ef4444;
     border-radius: 8px;
-    margin-bottom: 16px;
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+    font-size: 13px;
 }
 
-/* ==========================================
-   Forms & Inputs
-   ========================================== */
+/* ---------- Overview ---------- */
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.overview-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px;
+    min-height: 190px;
+    border: 1px solid rgba(197, 160, 89, 0.2);
+    border-radius: 14px;
+    background: rgba(59, 33, 39, 0.5);
+}
+
+.overview-card h3 {
+    font-size: 16px;
+    line-height: 1.3;
+    color: #e8b96a;
+}
+
+.overview-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #a38c7e;
+}
+
+.link-btn {
+    margin-top: auto;
+    background: none;
+    border: none;
+    padding: 0;
+    color: #e8b96a;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.link-btn:hover {
+    color: #f5d08a;
+}
+
+/* ---------- Forms: underlined fields ---------- */
 .profile-form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 26px;
+    max-width: 520px;
 }
 
 .form-field {
@@ -128,133 +330,142 @@
 }
 
 .form-field label {
-    font-size: 0.7rem;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1px;
-    color: #a38c7e;
+    letter-spacing: 1.5px;
+    color: #c5a059;
+    text-transform: uppercase;
 }
 
 .form-field input {
-    background-color: #211216;
-    border: 1px solid rgba(197, 160, 89, 0.2);
-    border-radius: 8px;
-    padding: 12px 14px;
+    padding: 10px 2px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.35);
     color: #f1e6d0;
-    font-size: 0.9rem;
+    font-size: 16px;
     outline: none;
     transition: border-color 0.2s ease;
 }
 
 .form-field input:focus {
-    border-color: #c5a059;
+    border-bottom-color: #e8b96a;
 }
 
-/* ==========================================
-   Buttons
-   ========================================== */
-.primary-btn {
-    width: 100%;
-    height: 44px;
-    background: linear-gradient(135deg, #d4af66 0%, #c5a059 100%);
-    color: #140c0f;
-    border: none;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(197, 160, 89, 0.2);
-    transition: all 0.25s ease;
+.form-field input:disabled {
+    color: #a38c7e;
+    border-bottom-style: dashed;
 }
 
-.primary-btn:hover {
-    box-shadow: 0 6px 20px rgba(197, 160, 89, 0.4);
-    transform: translateY(-1px);
-}
-
+.primary-btn,
 .secondary-btn {
-    width: 100%;
-    height: 44px;
-    background-color: transparent;
-    color: #c5a059;
-    border: 1px solid rgba(197, 160, 89, 0.4);
-    border-radius: 8px;
-    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 32px;
+    border-radius: 10px;
+    font-size: 13px;
     font-weight: 800;
     letter-spacing: 1px;
     text-transform: uppercase;
+    text-decoration: none;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
+.primary-btn {
+    align-self: flex-start;
+    background: linear-gradient(135deg, #d4af66 0%, #c5a059 100%);
+    border: none;
+    color: #140c0f;
+    box-shadow: 0 4px 15px rgba(197, 160, 89, 0.2);
+}
+
+.primary-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(197, 160, 89, 0.38);
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid rgba(197, 160, 89, 0.5);
+    color: #e8b96a;
+}
+
 .secondary-btn:hover {
-    background-color: rgba(197, 160, 89, 0.12);
+    background: rgba(197, 160, 89, 0.1);
     border-color: #c5a059;
 }
 
-/* ==========================================
-   Stats Row (WISHLIST & CART)
-   ========================================== */
-.stats-row {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    margin: 28px 0;
-    padding-top: 24px;
-    border-top: 1px solid rgba(197, 160, 89, 0.2);
+.continue-btn {
+    display: inline-flex;
 }
 
-.stat-box {
-    background-color: #211216;
-    border: 1px solid rgba(197, 160, 89, 0.18);
-    border-radius: 12px;
-    padding: 16px 20px;
+/* ---------- Orders ---------- */
+.orders-empty {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    color: #a38c7e;
+}
+
+.order-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
     align-items: center;
-    gap: 4px;
-    transition: all 0.25s ease;
+    gap: 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.15);
 }
 
-.stat-box:hover {
-    transform: translateY(-2px);
-    border-color: rgba(197, 160, 89, 0.5);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+.order-row div strong {
+    display: block;
+    color: #ffffff;
 }
 
-.stat-value {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: #c5a059;
-}
-
-.stat-label {
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 1px;
+.order-row div span {
+    font-size: 13px;
     color: #a38c7e;
 }
 
-/* ==========================================
-   Password Section
-   ========================================== */
-.password-section {
-    padding-top: 24px;
-    border-top: 1px solid rgba(197, 160, 89, 0.2);
-}
-
-.section-title {
-    font-size: 0.7rem;
+.order-status {
+    padding: 4px 14px;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    border-radius: 14px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 1px;
-    color: #c5a059;
-    margin-bottom: 16px;
+    color: #e8b96a;
 }
 
-.taste-note {
-    font-size: 0.85rem;
-    color: #a38c7e;
-    line-height: 1.5;
-    margin-bottom: 16px;
+.order-total {
+    min-width: 110px;
+    text-align: right;
+    color: #e8b96a;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 960px) {
+    .member-card { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+    .member-stats div:first-child { border-left: none; padding-left: 0; }
+    .account-body { grid-template-columns: 1fr; gap: 20px; }
+    .account-menu {
+        position: static;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 0;
+        border-top: none;
+        border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+    }
+    .account-menu-item { width: auto; white-space: nowrap; border-left: none; border-bottom: 2px solid transparent; }
+    .account-menu-item.active { border-bottom-color: #e8b96a; }
+    .account-menu-sep { display: none; }
+    .account-panel { padding: 24px 20px; }
+    .overview-grid { grid-template-columns: 1fr; }
 }

@@ -142,7 +142,7 @@ const Header = ({
                             menu={{ items: userMenuItems }}
                             placement="bottomRight"
                             trigger={['click']}
-                            overlayClassName="tbilisium-dropdown"
+                            classNames={{ root: "tbilisium-dropdown" }}
                         >
                             <button type="button" className="user-profile-btn">
                                 <div className="user-avatar">

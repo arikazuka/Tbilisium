@@ -169,7 +169,7 @@ export default function CatalogToolbar({ count, onChange }: Props) {
                         <div className="filter-group-title">{t("catalog.groups.price")}</div>
                         <div className="filter-options">
                             {prices.map((p, index) => (
-                                <button key={p.label} type="button" className={pill(filters.price === index)} onClick={() => setFilters({ ...filters, price: index })}>
+                                <button key={index} type="button" className={pill(filters.price === index)} onClick={() => setFilters({ ...filters, price: index })}>
                                     {t(p.label, { min: fp(p.min), max: fp(p.max) })}
                                 </button>
                             ))}

@@ -45,7 +45,9 @@
     "registerButton": "Register",
     "mismatch": "Passwords do not match",
     "loginSuccess": "Login successful! You can now shop the collection",
-    "registerSuccess": "Registration successful! You can now shop the collection"
+    "registerSuccess": "Registration successful! You can now shop the collection",
+    "loginId": "Email or username",
+    "loginIdPlaceholder": "Enter your email or username"
   },
   "home": {
     "promoBar": "✨ Complimentary Express Shipping on Orders Over {amount} | Handcrafted in Tbilisi",

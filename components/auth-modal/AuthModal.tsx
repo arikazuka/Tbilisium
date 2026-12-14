@@ -26,7 +26,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
 
     const [password, setPassword] = useState("");
     // Local state: what is typed in the login box must not leak into the header's username.
-    const [loginEmail, setLoginEmail] = useState("");
+    const [loginId, setLoginId] = useState("");
 
 
     const [registerEmail, setRegisterEmail] = useState("");
@@ -58,7 +58,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
         e.preventDefault();
 
 
-        const loginResponse = apiClient.post(apiEndpoints.login, { email: loginEmail, password: password })
+        const loginResponse = apiClient.post(apiEndpoints.login, { login: loginId, password: password })
 
 
         loginResponse.then(data => {
@@ -159,13 +159,13 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
                 {activeTab === "login" && (
                     <form className="auth-form" onSubmit={handleLoginSubmit}>
                         <div className="input-group">
-                            <label htmlFor="login-username">{t("auth.email")}</label>
+                            <label htmlFor="login-username">{t("auth.loginId")}</label>
                             <input
-                                value={loginEmail}
-                                onChange={(e) => setLoginEmail(e.target.value)}
+                                value={loginId}
+                                onChange={(e) => setLoginId(e.target.value)}
                                 id="login-username"
                                 type="text"
-                                placeholder={t("auth.emailPlaceholder")}
+                                placeholder={t("auth.loginIdPlaceholder")}
                             />
                         </div>
                         {errorMessage && (

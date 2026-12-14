@@ -65,7 +65,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
     useEffect(checkAdmin, []);
 
-    const handleLogin = async (values: { email: string; password: string }) => {
+    const handleLogin = async (values: { login: string; password: string }) => {
         try {
             const res = await apiClient.post(apiEndpoints.login, values);
             localStorage.setItem("token", res.data.accessToken);
@@ -97,7 +97,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                             <>
                                 <p>Sign in with an admin account.</p>
                                 <Form layout="vertical" onFinish={handleLogin}>
-                                    <Form.Item name="email" label="Email" rules={[{ required: true }]}>
+                                    <Form.Item name="login" label="Email or username" rules={[{ required: true }]}>
                                         <Input />
                                     </Form.Item>
                                     <Form.Item name="password" label="Password" rules={[{ required: true }]}>

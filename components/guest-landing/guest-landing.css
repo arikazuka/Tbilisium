@@ -1,0 +1,346 @@
+/* ==========================================================================
+   Guest landing page (visitors who are not signed in)
+   Text blocks have a fixed minimum height, so the page keeps the same size
+   in English and Georgian.
+   ========================================================================== */
+.guest {
+    color: #f1e6d0;
+    overflow-x: hidden;
+}
+
+.guest h1,
+.guest h2,
+.guest h3 {
+    line-height: 1.25;
+}
+
+.guest p {
+    line-height: 1.6;
+}
+
+/* ---------- Hero ---------- */
+.guest-hero {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+}
+
+/* The photo, with a very slow zoom */
+.guest-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/images/hero.webp') right center / cover no-repeat;
+    animation: guest-zoom 28s ease-in-out infinite alternate;
+}
+
+/* Dark burgundy on the left, so the text is easy to read */
+.guest-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(20, 12, 15, 0.97) 0%, rgba(59, 10, 18, 0.82) 42%, rgba(20, 12, 15, 0.12) 100%);
+}
+
+@keyframes guest-zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.07); }
+}
+
+.guest-hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1232px;
+    margin: 0 auto;
+    padding: 64px 24px;
+}
+
+.guest-eyebrow {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid #c5a059;
+    border-radius: 20px;
+    background: rgba(197, 160, 89, 0.12);
+    color: #c5a059;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.guest-hero h1 {
+    max-width: 720px;
+    margin: 22px 0 18px;
+    min-height: 2.5em;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 3.6vw, 46px);
+    font-weight: 700;
+    color: #ffffff;
+    text-wrap: balance;
+}
+
+.guest-subtitle {
+    max-width: 560px;
+    min-height: 4.8em;
+    font-size: 17px;
+    color: #cdbca8;
+}
+
+.guest-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.guest-btn-primary,
+.guest-btn-secondary {
+    min-width: 220px;
+    height: 50px;
+    padding: 0 28px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.guest-btn-primary {
+    background: linear-gradient(135deg, #d4af66 0%, #c5a059 100%);
+    border: none;
+    color: #140c0f;
+    box-shadow: 0 6px 20px rgba(197, 160, 89, 0.25);
+}
+
+.guest-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(197, 160, 89, 0.4);
+}
+
+.guest-btn-secondary {
+    background: rgba(20, 12, 15, 0.5);
+    border: 1px solid rgba(197, 160, 89, 0.5);
+    color: #ffffff;
+}
+
+.guest-btn-secondary:hover {
+    border-color: #c5a059;
+    color: #e8b96a;
+}
+
+.guest-locked {
+    margin-top: 22px;
+    min-height: 1.6em;
+    font-size: 14px;
+    color: #e8b96a;
+}
+
+/* ---------- Sections ---------- */
+.guest-section {
+    max-width: 1232px;
+    margin: 0 auto;
+    padding: 72px 24px 0;
+}
+
+.guest-heading {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: #ffffff;
+    text-align: center;
+}
+
+.guest-heading-sub {
+    margin: 10px 0 36px;
+    min-height: 1.6em;
+    text-align: center;
+    color: #a38c7e;
+}
+
+/* ---------- Collections ---------- */
+.guest-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.guest-tile {
+    position: relative;
+    text-align: left;
+    padding: 28px 26px 24px;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle at top right, rgba(197, 160, 89, 0.06) 0%, transparent 70%), #211216;
+    border: 1px solid rgba(197, 160, 89, 0.2);
+    border-radius: 16px;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.guest-tile:hover {
+    transform: translateY(-6px);
+    border-color: rgba(197, 160, 89, 0.6);
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(197, 160, 89, 0.12);
+}
+
+.guest-tile-icon {
+    font-size: 34px;
+    line-height: 1;
+}
+
+.guest-tile h3 {
+    margin: 18px 0 8px;
+    min-height: 1.25em;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: #ffffff;
+}
+
+.guest-tile p {
+    min-height: 4.8em;
+    font-size: 14px;
+    color: #a38c7e;
+}
+
+.guest-tile-lock {
+    margin-top: auto;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #c5a059;
+}
+
+/* ---------- Benefits ---------- */
+.guest-benefits {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.guest-benefit {
+    padding: 24px 22px;
+    border-top: 2px solid #c5a059;
+    background: rgba(33, 18, 22, 0.7);
+    border-radius: 0 0 14px 14px;
+}
+
+.guest-benefit h3 {
+    min-height: 2.5em;
+    margin-bottom: 8px;
+    font-size: 17px;
+    color: #e8b96a;
+}
+
+.guest-benefit p {
+    min-height: 6.4em;
+    font-size: 14px;
+    color: #a38c7e;
+}
+
+/* ---------- The craft ---------- */
+.guest-craft {
+    max-width: 1232px;
+    margin: 72px auto 0;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.guest-craft h2 {
+    margin: 16px 0 14px;
+    min-height: 1.25em;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #ffffff;
+}
+
+.guest-craft-text p {
+    min-height: 6.4em;
+    font-size: 16px;
+    color: #cdbca8;
+}
+
+.guest-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.guest-stats div {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 18px 24px;
+    background: #211216;
+    border: 1px solid rgba(197, 160, 89, 0.2);
+    border-radius: 14px;
+}
+
+.guest-stats strong {
+    min-width: 56px;
+    font-size: 34px;
+    font-weight: 800;
+    color: #c5a059;
+}
+
+.guest-stats span {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: #a38c7e;
+}
+
+/* ---------- Final call to action ---------- */
+.guest-final {
+    max-width: 1232px;
+    margin: 72px auto 60px;
+    padding: 56px 24px;
+    text-align: center;
+    background: radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.12) 0%, transparent 70%), #3b0a12;
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    border-radius: 20px;
+}
+
+.guest-final h2 {
+    min-height: 1.25em;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #ffffff;
+}
+
+.guest-final p {
+    margin-top: 10px;
+    min-height: 1.6em;
+    color: #cdbca8;
+}
+
+.guest-final .guest-actions {
+    justify-content: center;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1000px) {
+    .guest-tiles { grid-template-columns: repeat(2, 1fr); }
+    .guest-benefits { grid-template-columns: repeat(2, 1fr); }
+    .guest-craft { grid-template-columns: 1fr; gap: 28px; }
+}
+
+@media (max-width: 640px) {
+    .guest-hero { min-height: 520px; }
+    .guest-tiles,
+    .guest-benefits { grid-template-columns: 1fr; }
+    .guest-btn-primary,
+    .guest-btn-secondary { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .guest-hero::before { animation: none; }
+}

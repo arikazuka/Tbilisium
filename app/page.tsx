@@ -10,6 +10,7 @@ import { apiClient } from "@/apiClient/apilClient";
 import { apiEndpoints, BASE_URL, statusCodeRegex } from "@/utils/constants";
 import { message } from 'antd';
 import CatalogToolbar from "@/components/catalog-toolbar/CatalogToolbar";
+import GuestLanding from "@/components/guest-landing/GuestLanding";
 import PreferencesPoll from "@/components/preferences/PreferencesPoll";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 
@@ -290,71 +291,11 @@ export default function Home() {
 
         </div>
       ) : (
-        /* ================= LOGGED OUT: TBILISI STORY HERO ================= */
-        <div className="tbilisi-story-container">
-          <div className="story-hero-content">
-            <span className="story-badge">{t("home.story.badge")}</span>
-            <h1>{t("home.story.title")}</h1>
-            <p className="story-description">
-              {t("home.story.description")}
-            </p>
-
-            {/* NEW: Quick Stats Accent Row */}
-            <div className="hero-stats-row">
-              <div className="stat-item"><h3>100%</h3><p>{t("home.story.statCrafts")}</p></div>
-              <div className="stat-divider"></div>
-              <div className="stat-item"><h3>250+</h3><p>{t("home.story.statArtisans")}</p></div>
-              <div className="stat-divider"></div>
-              <div className="stat-item"><h3>15k+</h3><p>{t("home.story.statCollectors")}</p></div>
-            </div>
-
-            {/* Feature Highlights */}
-            <div className="story-features">
-              <div className="story-feature-card">
-                <div className="feature-icon">✨</div>
-                <h3>{t("home.story.feature1Title")}</h3>
-                <p>{t("home.story.feature1Text")}</p>
-              </div>
-
-              <div className="story-feature-card">
-                <div className="feature-icon">🏛️</div>
-                <h3>{t("home.story.feature2Title")}</h3>
-                <p>{t("home.story.feature2Text")}</p>
-              </div>
-
-              <div className="story-feature-card">
-                <div className="feature-icon">🔒</div>
-                <h3>{t("home.story.feature3Title")}</h3>
-                <p>{t("home.story.feature3Text")}</p>
-              </div>
-            </div>
-
-            {/* Call To Action */}
-            <div className="story-actions">
-              <button
-                type="button"
-                className="story-primary-btn"
-                onClick={() => {
-                  setActiveTab("login");
-                  setIsModalOpen(true);
-                }}
-              >
-                {t("home.story.signInCta")}
-              </button>
-
-              <button
-                type="button"
-                className="story-secondary-btn"
-                onClick={() => {
-                  setActiveTab("register");
-                  setIsModalOpen(true);
-                }}
-              >
-                {t("home.story.createAccountCta")}
-              </button>
-            </div>
-          </div>
-        </div>
+        /* ================= LOGGED OUT: GUEST LANDING PAGE ================= */
+        <GuestLanding
+          onSignIn={() => { setActiveTab("login"); setIsModalOpen(true); }}
+          onRegister={() => { setActiveTab("register"); setIsModalOpen(true); }}
+        />
       )}
 
     </div>

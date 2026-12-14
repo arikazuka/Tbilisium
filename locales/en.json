@@ -79,22 +79,6 @@
       "button": "Subscribe",
       "success": "Welcome to the Guild! We will be in touch.",
       "error": "Please enter a valid email address"
-    },
-    "story": {
-      "badge": "Discover Tbilisium",
-      "title": "Where Ancient Crafts Meet Modern Luxury",
-      "description": "Inspired by the cobblestone streets, vibrant balcony architectures, and centuries-old artisan traditions of Tbilisi, Georgia. We curate unique pieces that celebrate authentic heritage and timeless design.",
-      "statCrafts": "Authentic Crafts",
-      "statArtisans": "Master Artisans",
-      "statCollectors": "Happy Collectors",
-      "feature1Title": "Handcrafted Elegance",
-      "feature1Text": "Every piece is selected for its distinct artistic character and Georgian roots.",
-      "feature2Title": "Tbilisi Heritage",
-      "feature2Text": "Connecting historic craftsmanship with a modern aesthetic experience.",
-      "feature3Title": "Exclusive Access",
-      "feature3Text": "Sign in to unlock full catalog pricing, personalized wishlists, and express checkout.",
-      "signInCta": "Sign In to Shop Collection",
-      "createAccountCta": "Create an Account"
     }
   },
   "catalog": {
@@ -242,5 +226,43 @@
     "newPassword": "NEW PASSWORD",
     "updatePassword": "Update Password",
     "passwordUpdated": "Password updated"
+  },
+  "guest": {
+    "eyebrow": "Private atelier",
+    "title": "Where ancient crafts meet modern luxury",
+    "subtitle": "One-of-a-kind Georgian clothes, shoes and jewelry, handmade by master artisans in Tbilisi. Create a free account to open the collection.",
+    "ctaPrimary": "Create a free account",
+    "ctaSecondary": "Sign in",
+    "locked": "{count} one-of-a-kind pieces waiting inside",
+    "collectionsTitle": "The collections",
+    "collectionsText": "Sign in to see every piece, its story and its price.",
+    "membersOnly": "Members only",
+    "collection": {
+      "traditional-wear": "Chokha, kartuli kaba and felt cloaks, cut by master tailors.",
+      "womens-couture": "Silk, velvet and gold thread for evenings that matter.",
+      "mens-tailoring": "Hand-canvassed coats, linen shirts and wool suits.",
+      "footwear": "Hand-welted leather, soft suede and felt.",
+      "jewelry": "Cloisonné enamel, filigree and Svan silver.",
+      "accessories": "Felt hats, silk scarves, belts and satchels."
+    },
+    "benefitsTitle": "Why join",
+    "benefit": {
+      "catalogueTitle": "The private catalogue",
+      "catalogueText": "See every piece with its materials, its story and its price, in dollars or in lari.",
+      "pickedTitle": "Picked for you",
+      "pickedText": "Answer three questions and we recommend the pieces that suit your taste.",
+      "uniqueTitle": "One of a kind",
+      "uniqueText": "Many pieces exist only once. Save them to your wishlist before they are gone.",
+      "guildTitle": "Join the Guild",
+      "guildText": "Be the first to hear about limited releases and private events."
+    },
+    "craftEyebrow": "The craft",
+    "craftTitle": "Made slowly, by hand, in Tbilisi",
+    "craftText": "A chokha takes about 90 hours. A pair of welted shoes takes 35. An enamel necklace takes weeks of firing and polishing. We make each piece in small numbers, so it stays rare.",
+    "statPieces": "one-of-a-kind pieces",
+    "statCollections": "collections",
+    "statAteliers": "ateliers",
+    "finalTitle": "Step into the atelier",
+    "finalText": "Joining is free. You do not need to pay to browse."
   }
 }

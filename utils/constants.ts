@@ -22,6 +22,7 @@ export const apiEndpoints = {
     getCoupons: '/coupons',
     getCategories: '/categories',
     getBrands: '/brands',
+    stats: '/stats',
     getRecommended: '/products/recommended',
     preferences: '/preferences',
     newsletter: '/newsletter',

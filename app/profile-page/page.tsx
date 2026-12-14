@@ -134,7 +134,7 @@ export default function ProfilePage() {
             ? `${d.getDate()} ${monthsKa[d.getMonth()]} ${d.getFullYear()}`
             : d.toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" });
     };
-    const firstName = name.split(" ")[0];
+    const firstName = name.split(" ")[0].charAt(0).toUpperCase() + name.split(" ")[0].slice(1);
 
     const panelHeader = (title: string, text?: string) => (
         <div className="account-panel-head">
@@ -184,12 +184,6 @@ export default function ProfilePage() {
                             <p className="member-email">{email || " "}</p>
                         </div>
                     </div>
-
-                    <div className="member-stats">
-                        <div><strong>{wishlistCount}</strong><span>{t("profile.wishlist")}</span></div>
-                        <div><strong>{cartCount}</strong><span>{t("profile.cart")}</span></div>
-                        <div><strong>{orders.length}</strong><span>{t("profile.ordersLabel")}</span></div>
-                    </div>
                 </section>
 
                 <div className="account-body">
@@ -219,26 +213,30 @@ export default function ProfilePage() {
                         {section === "overview" && (
                             <>
                                 {panelHeader(t("profile.welcome", { name: firstName }))}
-                                <div className="overview-grid">
-                                    <div className="overview-card">
-                                        <h3>{preference ? t("profile.overview.tasteDoneTitle") : t("profile.overview.tasteTodoTitle")}</h3>
-                                        <p>{preference ? t("profile.overview.tasteDoneText") : t("profile.overview.tasteTodoText")}</p>
-                                        <button type="button" className="link-btn" onClick={() => openSection("taste")}>
-                                            {preference ? t("profile.overview.tasteEdit") : t("profile.overview.tasteStart")} →
-                                        </button>
-                                    </div>
-                                    <div className="overview-card">
-                                        <h3>{t("profile.overview.wishlistTitle")}</h3>
-                                        <p>{t("profile.overview.wishlistText", { count: wishlistCount })}</p>
-                                        <Link href="/wishlist-page" className="link-btn">{t("profile.overview.wishlistLink")} →</Link>
-                                    </div>
-                                    <div className="overview-card">
-                                        <h3>{t("profile.overview.cartTitle")}</h3>
-                                        <p>{t("profile.overview.cartText", { count: cartCount })}</p>
-                                        <Link href="/cart-page" className="link-btn">{t("profile.overview.cartLink")} →</Link>
-                                    </div>
+                                <div className="overview-list">
+                                    <button type="button" className="overview-row" onClick={() => openSection("taste")}>
+                                        <div>
+                                            <strong>{t("profile.nav.taste")}{!preference && <i className="overview-dot" />}</strong>
+                                            <span>{preference ? t("profile.overview.tasteDone") : t("profile.overview.tasteTodo")}</span>
+                                        </div>
+                                        <b>→</b>
+                                    </button>
+                                    <Link href="/wishlist-page" className="overview-row">
+                                        <div>
+                                            <strong>{t("profile.nav.wishlist")}</strong>
+                                            <span>{wishlistCount > 0 ? t("profile.overview.wishlistText", { count: wishlistCount }) : t("profile.overview.wishlistEmpty")}</span>
+                                        </div>
+                                        <b>→</b>
+                                    </Link>
+                                    <Link href="/cart-page" className="overview-row">
+                                        <div>
+                                            <strong>{t("profile.nav.cart")}</strong>
+                                            <span>{cartCount > 0 ? t("profile.overview.cartText", { count: cartCount }) : t("profile.overview.cartEmpty")}</span>
+                                        </div>
+                                        <b>→</b>
+                                    </Link>
                                 </div>
-                                <Link href="/" className="primary-btn continue-btn">{t("profile.overview.continue")}</Link>
+                                <Link href="/" className="continue-link">{t("profile.overview.continue")} →</Link>
                             </>
                         )}
 

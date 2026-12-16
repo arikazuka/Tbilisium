@@ -318,11 +318,44 @@ body:has(.admin-center) {
     margin-bottom: 24px;
 }
 
+/* ---------- Tablets and phones ---------- */
 @media (max-width: 900px) {
     .admin-shell { flex-direction: column; }
-    .admin-sidebar { width: 100%; height: auto; position: static; flex-direction: row; flex-wrap: wrap; padding: 16px; }
+
+    /* The menu becomes one row at the top that slides sideways and stays in view */
+    .admin-sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 14px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        border-right: none;
+        border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+    }
+    .admin-sidebar::-webkit-scrollbar { display: none; }
+    .admin-brand { flex-shrink: 0; padding: 0 12px 0 2px; font-size: 1.2rem; letter-spacing: 2px; }
     .admin-brand-sub { display: none; }
-    .admin-sidebar-footer { margin-top: 0; padding-top: 0; border-top: none; flex-direction: row; }
+    .admin-link { flex-shrink: 0; white-space: nowrap; padding: 9px 12px; border-left: none; }
+    .admin-sidebar-footer { flex-direction: row; flex-shrink: 0; gap: 6px; margin-top: 0; padding-top: 0; border-top: none; }
     .admin-main { padding: 24px 16px 48px; }
-    .admin-two { grid-template-columns: 1fr; }
+    .admin-two { grid-template-columns: minmax(0, 1fr); }
+
+    /* Wide tables slide sideways inside their card instead of stretching the page */
+    .admin-main .ant-table-wrapper { overflow-x: auto; }
+    .admin-main .ant-card .ant-table-wrapper { overflow-x: auto; }
+}
+
+@media (max-width: 640px) {
+    .admin-title { flex-wrap: wrap; gap: 12px; margin-bottom: 22px; padding-bottom: 16px; }
+    .admin-title h1 { font-size: 1.5rem; }
+    .admin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .admin-main .ant-statistic-content { font-size: 1.5rem; }
+    .admin-login-card { box-sizing: border-box; padding: 28px 20px; }
 }

@@ -1,0 +1,9 @@
+/* The page background, text colour and edges for every page, so a page opened directly
+   (or refreshed) looks the same as one reached from the home page. */
+body {
+    margin: 0;
+    background-color: #140c0f;
+    color: #f1e6d0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+}

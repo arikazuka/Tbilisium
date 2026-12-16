@@ -335,10 +335,31 @@
 
 @media (max-width: 640px) {
     .guest-hero { min-height: 520px; }
+    .guest-hero-inner { padding: 40px 18px; }
     .guest-tiles,
     .guest-benefits { grid-template-columns: 1fr; }
     .guest-btn-primary,
-    .guest-btn-secondary { width: 100%; }
+    .guest-btn-secondary { width: 100%; min-width: 0; }
+
+    /* Single column: the blocks do not need equal heights, so no empty space inside them */
+    .guest-section { padding: 48px 18px 0; }
+    .guest-heading { font-size: 26px; }
+    .guest-heading-sub { margin-bottom: 24px; min-height: 0; }
+    .guest-tile { min-height: 0; padding: 22px 20px; }
+    .guest-tile h3,
+    .guest-tile p,
+    .guest-benefit h3,
+    .guest-benefit p,
+    .guest-craft-text p { min-height: 0; }
+    .guest-tile-lock { margin-top: 14px; }
+    .guest-benefits { margin-top: 24px; gap: 14px; }
+    .guest-benefit { padding: 20px; }
+    .guest-craft { margin-top: 48px; padding: 0 18px; gap: 24px; }
+    .guest-craft h2 { font-size: 26px; }
+    .guest-stats strong { font-size: 28px; }
+    .guest-stats div { padding: 14px 18px; }
+    .guest-final { margin: 48px 16px 40px; padding: 36px 18px; }
+    .guest-final h2 { font-size: 26px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

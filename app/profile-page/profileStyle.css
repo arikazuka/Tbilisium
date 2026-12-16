@@ -489,3 +489,151 @@
     .account-menu-sep { display: none; }
     .account-panel { padding: 24px 20px; }
 }
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+    .account {
+        padding: 20px 16px 56px;
+    }
+
+    /* Member card: photo on top, everything centred */
+    .member-card {
+        flex-direction: column;
+        gap: 0;
+        padding: 28px 18px;
+        text-align: center;
+        border-radius: 16px;
+    }
+
+    .member-identity {
+        flex-direction: column;
+        gap: 14px;
+        width: 100%;
+    }
+
+    .member-avatar {
+        width: 92px;
+        height: 92px;
+    }
+
+    .member-avatar > span:first-child {
+        font-size: 36px;
+    }
+
+    .member-badge {
+        max-width: 100%;
+        padding: 4px 12px;
+        font-size: 10px;
+        letter-spacing: 0.8px;
+    }
+
+    .member-card h1 {
+        margin: 8px 0 2px;
+        font-size: 26px;
+    }
+
+    .member-email {
+        overflow-wrap: anywhere;
+    }
+
+    .member-card::after {
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    /* The menu is a row that slides sideways */
+    .account-body {
+        margin-top: 20px;
+    }
+
+    .account-menu {
+        scrollbar-width: none;
+    }
+
+    .account-menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    .account-menu-item {
+        flex-shrink: 0;
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+
+    .account-panel {
+        min-height: 0;
+        padding: 22px 16px;
+    }
+
+    .account-panel-head {
+        margin-bottom: 20px;
+        padding-bottom: 14px;
+    }
+
+    .account-panel-head h2 {
+        font-size: 22px;
+    }
+
+    .overview-row {
+        gap: 12px;
+        padding: 18px 2px;
+    }
+
+    .overview-row:hover {
+        padding-left: 2px;
+    }
+
+    .overview-row strong {
+        font-size: 18px;
+    }
+
+    .profile-form {
+        gap: 22px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    .primary-btn {
+        align-self: stretch;
+    }
+
+    .orders-empty {
+        align-items: stretch;
+    }
+
+    .order-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 12px;
+    }
+
+    .order-row > div {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .order-total {
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+    }
+
+    .order-status {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: start;
+    }
+}
+
+/* There is no hover on a phone, so the photo hint is always visible (small, on one line) */
+@media (hover: none) {
+    .member-avatar-edit {
+        opacity: 1;
+        padding: 4px 0 6px;
+        font-size: 9px;
+        white-space: nowrap;
+    }
+}

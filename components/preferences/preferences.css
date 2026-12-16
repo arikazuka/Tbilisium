@@ -15,6 +15,7 @@
     width: 100%;
     max-width: 520px;
     max-height: 92vh;
+    max-height: 92dvh; /* phones: the visible height, not counting the browser bar */
     overflow-y: auto;
     background: radial-gradient(circle at top right, rgba(197, 160, 89, 0.07) 0%, transparent 70%), #3b2127;
     border: 1px solid rgba(197, 160, 89, 0.4);
@@ -138,4 +139,24 @@
     font-size: 13px;
     padding: 8px 12px;
     border-radius: 8px;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+    .pref-overlay {
+        padding: 12px;
+    }
+
+    .pref-card {
+        padding: 24px 18px;
+        border-radius: 16px;
+    }
+
+    .pref-card h2 {
+        font-size: 22px;
+    }
+
+    .pref-chip {
+        padding: 8px 14px;
+    }
 }

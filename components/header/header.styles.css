@@ -212,3 +212,76 @@
     min-width: 96px;
     text-align: center;
 }
+
+/* ── Phones ── */
+@media (max-width: 640px) {
+    .header {
+        padding: 12px 16px;
+        gap: 8px;
+    }
+
+    .icon {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+    }
+
+    .left {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .brand-title {
+        font-size: 1.05rem;
+        letter-spacing: 1.2px;
+    }
+
+    .right {
+        gap: 8px;
+    }
+
+    .btn-sign-in,
+    .btn-sign-up {
+        min-width: 0;
+        padding: 8px 14px;
+        font-size: 0.72rem;
+        letter-spacing: 0.6px;
+    }
+
+    .user-nav {
+        gap: 8px;
+    }
+
+    .nav-sep {
+        display: none;
+    }
+
+    /* Only the avatar and the arrow, the name is on the profile page */
+    .user-profile-btn {
+        padding: 5px 9px 5px 5px;
+    }
+
+    .user-profile-btn .welcome-label {
+        display: none;
+    }
+}
+
+/* Small phones: the register button lives in the big hero button and in the sign-in window */
+@media (max-width: 480px) {
+    .btn-sign-up {
+        display: none;
+    }
+}
+
+/* Signed in the header holds more buttons, so the name gives way to the logo */
+@media (max-width: 420px) {
+    .header:has(.user-nav) .brand-title {
+        display: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .brand-title {
+        display: none;
+    }
+}

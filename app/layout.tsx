@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Georgian, Noto_Serif_Georgian } from "next/font/google";
 import { cookies } from "next/headers";
 import { LanguageProvider } from "@/components/i18n/LanguageProvider";
+import "./base.css";
 import "./i18n-fonts.css";
 
 const geistSans = Geist({

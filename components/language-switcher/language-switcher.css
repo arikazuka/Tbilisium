@@ -34,3 +34,11 @@
     align-items: center;
     gap: 10px;
 }
+
+@media (max-width: 640px) {
+    .lang-btn {
+        min-width: 0;
+        gap: 6px;
+        padding: 5px 10px;
+    }
+}

@@ -59,6 +59,7 @@
     "newPasswordPlaceholder": "At least 6 characters",
     "resetButton": "Save password",
     "resetInvalid": "This link has expired or was already used. Please request a new one.",
+    "samePassword": "This is your old password. Please choose a different one.",
     "resetDone": "Your new password is saved. You can now log in with it.",
     "goToStore": "Go to the store"
   },

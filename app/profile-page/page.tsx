@@ -111,7 +111,7 @@ export default function ProfilePage() {
             setError("");
             message.success(t("profile.passwordUpdated"));
         } catch (err: any) {
-            setError(String(err.response?.data?.message));
+            setError(err.response?.status === 409 ? t("auth.samePassword") : String(err.response?.data?.message));
         }
     };
 

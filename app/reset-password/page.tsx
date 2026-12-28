@@ -30,7 +30,8 @@ export default function ResetPasswordPage() {
             localStorage.removeItem("token"); // they log in again with the new password
             setDone(true);
         } catch (err: any) {
-            setError(t(err.response?.status === 400 ? "auth.resetInvalid" : "auth.forgotFailed"));
+            const reasons: Record<number, string> = { 400: "auth.resetInvalid", 409: "auth.samePassword" };
+            setError(t(reasons[err.response?.status] || "auth.forgotFailed"));
         } finally {
             setSaving(false);
         }

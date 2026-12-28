@@ -47,7 +47,20 @@
     "loginSuccess": "Login successful! You can now shop the collection",
     "registerSuccess": "Registration successful! You can now shop the collection",
     "loginId": "Email or username",
-    "loginIdPlaceholder": "Enter your email or username"
+    "loginIdPlaceholder": "Enter your email or username",
+    "wrongLogin": "Wrong email, username or password.",
+    "forgotLink": "Forgot password?",
+    "forgotText": "Enter the email of your account. We will send you a link to set a new password.",
+    "forgotButton": "Send link",
+    "forgotSent": "If this email has an account, we have sent a link. It works for 30 minutes. If you do not see it, check your spam folder.",
+    "forgotFailed": "Something went wrong. Please try again later.",
+    "resetTitle": "New password",
+    "newPassword": "New password",
+    "newPasswordPlaceholder": "At least 6 characters",
+    "resetButton": "Save password",
+    "resetInvalid": "This link has expired or was already used. Please request a new one.",
+    "resetDone": "Your new password is saved. You can now log in with it.",
+    "goToStore": "Go to the store"
   },
   "home": {
     "promoBar": "✨ Complimentary Express Shipping on Orders Over {amount} | Handcrafted in Tbilisi",

@@ -1,5 +1,6 @@
 import { apiEndpoints, BASE_URL, statusCodeRegex } from "@/utils/constants";
 import "./authmodal.css";
+import ForgotPasswordForm from "./ForgotPasswordForm";
 import { useState } from "react";
 import { apiClient } from "@/apiClient/apilClient";
 import { message } from 'antd';
@@ -50,6 +51,11 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
     };
 
 
+    const switchTab = (tab: string) => {
+        setErrorMessage("");
+        setActiveTab(tab);
+    }
+
     const closemodal = () => {
         setIsModalOpen(false);
     }
@@ -77,7 +83,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
             });
 
         }).catch(error => {
-            setErrorMessage(error.response.data.message)
+            setErrorMessage(error.response?.status === 401 ? t("auth.wrongLogin") : error.response?.data?.message || t("auth.forgotFailed"))
         });
 
 
@@ -113,7 +119,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
             });
 
         }).catch(error => {
-            setErrorMessage(error.response.data.message)
+            setErrorMessage(error.response?.data?.message || t("auth.forgotFailed"))
         });
     }
 
@@ -133,7 +139,7 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
                 <div className="auth-header">
                     <span className="auth-badge">Tbilisium</span>
                     <h2 className="auth-title">
-                        {activeTab === "login" ? t("auth.welcomeBack") : t("auth.createAccount")}
+                        {t(activeTab === "login" ? "auth.welcomeBack" : activeTab === "forgot" ? "auth.resetTitle" : "auth.createAccount")}
                     </h2>
                 </div>
 
@@ -142,14 +148,14 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
                     <button
                         type="button"
                         className={`tab-btn ${activeTab === "login" ? "active" : ""}`}
-                        onClick={() => setActiveTab("login")}
+                        onClick={() => switchTab("login")}
                     >
                         {t("auth.tabLogin")}
                     </button>
                     <button
                         type="button"
                         className={`tab-btn ${activeTab === "register" ? "active" : ""}`}
-                        onClick={() => setActiveTab("register")}
+                        onClick={() => switchTab("register")}
                     >
                         {t("auth.tabRegister")}
                     </button>
@@ -185,6 +191,9 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
                                 type="password"
                                 placeholder="••••••••"
                             />
+                            <button type="button" className="auth-link" onClick={() => switchTab("forgot")}>
+                                {t("auth.forgotLink")}
+                            </button>
                         </div>
 
                         <button type="submit" className="submit-btn">
@@ -192,6 +201,8 @@ const AuthModal = ({ setIsModalOpen, setActiveTab, activeTab, setSignedIn, usern
                         </button>
                     </form>
                 )}
+
+                {activeTab === "forgot" && <ForgotPasswordForm />}
 
                 {/* Register Form */}
                 {activeTab === "register" && (

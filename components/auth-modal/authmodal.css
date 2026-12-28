@@ -177,6 +177,35 @@
     box-shadow: 0 4px 16px rgba(59, 10, 18, 0.25);
 }
 
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+a.submit-btn {
+    text-align: center;
+    text-decoration: none;
+}
+
+/* Forgot password */
+.auth-link {
+    align-self: flex-end;
+    padding: 4px 0;
+    background: none;
+    border: none;
+    color: var(--saperavi);
+    font-size: 0.85rem;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.auth-note {
+    margin: 0;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
 .backendMessage {
     color: #8b1e2a;
     /* Deep Velvet Red */

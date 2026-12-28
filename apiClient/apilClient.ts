@@ -26,7 +26,8 @@ apiClient.interceptors.response.use(
     (response) => response,
     (error) => {
         if (error.response && error.response.status === 401) {
-            if (typeof window !== 'undefined') {
+            // Only when a login has expired. A wrong password also answers 401, and there the message must stay visible.
+            if (typeof window !== 'undefined' && localStorage.getItem('token')) {
                 localStorage.removeItem('token'); // Clear token
                 window.location.reload();          // Reset app state
             }

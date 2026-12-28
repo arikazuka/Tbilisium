@@ -6,6 +6,8 @@ export const apiEndpoints = {
     getProfile: '/auth/me',
     updateProfile: '/auth/me',
     changePassword: '/auth/change-password',
+    forgotPassword: '/auth/forgot-password',
+    resetPassword: '/auth/reset-password',
     upload: '/upload',
     getProducts: '/products',
     addToCart: '/cart/items',

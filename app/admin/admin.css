@@ -149,6 +149,7 @@ body:has(.admin-center) {
     border-radius: 16px;
     padding: 6px 6px 0;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    overflow-x: auto; /* wide tables slide inside their card instead of stretching the page */
 }
 
 .admin-main .ant-table {
@@ -346,10 +347,6 @@ body:has(.admin-center) {
     .admin-sidebar-footer { flex-direction: row; flex-shrink: 0; gap: 6px; margin-top: 0; padding-top: 0; border-top: none; }
     .admin-main { padding: 24px 16px 48px; }
     .admin-two { grid-template-columns: minmax(0, 1fr); }
-
-    /* Wide tables slide sideways inside their card instead of stretching the page */
-    .admin-main .ant-table-wrapper { overflow-x: auto; }
-    .admin-main .ant-card .ant-table-wrapper { overflow-x: auto; }
 }
 
 @media (max-width: 640px) {

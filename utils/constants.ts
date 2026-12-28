@@ -40,6 +40,7 @@ export const apiEndpoints = {
     adminOrderStatus: (id: string) => `/admin/orders/${id}/status`,
     adminUsers: '/admin/users',
     adminUser: (id: string) => `/admin/users/${id}`,
+    adminUserPassword: (id: string) => `/admin/users/${id}/password`,
     adminCoupons: '/admin/coupons',
     adminCoupon: (code: string) => `/admin/coupons/${code}`,
 }
